@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- tailwind script -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+<!-- Footer Section -->
+<div id="footer-section" class="section-content bg-white rounded-lg shadow-md mb-8">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-xl font-semibold text-[#1D3664]">Footer Section</h2>
+    <button id="addFooterBtn" class="bg-[#03A89C] text-white px-4 py-2 rounded-lg flex items-center">
+      <i class="fas fa-plus mr-2"></i> Add New Footer
+    </button>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead>
+        <tr class="bg-gray-50">
+          <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Logo</th>
+          <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Brand</th>
+          <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Address</th>
+          <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Company Links</th>
+          <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Explore Links</th>
+          <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Support Links</th>
+          <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Policy Links</th>
+          <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Social Links</th>
+          <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Copyright</th>
+          <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+          <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200" id="footersTableBody">
+        <tr>
+          <td class="px-4 py-4 whitespace-nowrap">
+            <div class="h-12 w-20 bg-gray-200 rounded flex items-center justify-center">
+              <i class="fas fa-image text-gray-400"></i>
+            </div>
+          </td>
+          <td class="px-4 py-4 whitespace-nowrap">Pro Medicare</td>
+          <td class="px-4 py-4 whitespace-nowrap">2nd Floor, Blue Polygon...<br/>Doha, State of Qatar</td>
+          <td class="px-4 py-4 whitespace-nowrap">
+            Home, About, Services
+          </td>
+          <td class="px-4 py-4 whitespace-nowrap">
+            News, Careers
+          </td>
+          <td class="px-4 py-4 whitespace-nowrap">
+            Contact
+          </td>
+          <td class="px-4 py-4 whitespace-nowrap">
+            Terms, Privacy, Cookies
+          </td>
+          <td class="px-4 py-4 whitespace-nowrap">
+            LinkedIn, FB, X, IG, YouTube
+          </td>
+          <td class="px-4 py-4 whitespace-nowrap">
+            © 2025 Media City Qatar
+          </td>
+          <td class="px-4 py-4 whitespace-nowrap">
+            <div class="relative inline-block w-10 mr-2 align-middle select-none">
+              <input type="checkbox" name="toggle" id="toggleFooter1" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" checked/>
+              <label for="toggleFooter1" class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+            </div>
+            <span class="text-green-600">Active</span>
+          </td>
+          <td class="px-4 py-4 whitespace-nowrap">
+            <button class="text-blue-500 hover:text-blue-700 mr-3"><i class="fas fa-edit"></i></button>
+            <button class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button>
+          </td>
+        </tr>
+        <!-- More rows as needed -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Add/Edit Footer Modal -->
+<div id="addFooterModal" class="modal fixed inset-0 w-full h-full flex items-center justify-center z-50 opacity-0 pointer-events-none transition-opacity duration-300">
+  <div class="modal-overlay absolute inset-0 bg-black opacity-50"></div>
+  
+  <div class="modal-container bg-white w-11/12 md:max-w-3xl mx-auto rounded shadow-lg z-50 overflow-y-auto">
+    <div class="modal-content py-4 text-left px-6">
+      <div class="flex justify-between items-center pb-3">
+        <p class="text-2xl font-bold text-[#1D3664]">Add/Edit Footer</p>
+        <div class="modal-close cursor-pointer z-50" id="footerModalClose">
+          <i class="fas fa-times text-gray-500 hover:text-gray-700"></i>
+        </div>
+      </div>
+
+      <form id="footerForm">
+        <!-- Logo Upload -->
+        <div class="mb-4">
+          <label class="block text-gray-700 text-sm font-bold mb-2" for="footerLogo">Logo</label>
+          <div class="image-preview mb-2 h-16" id="footerLogoPreview">
+            <i class="fas fa-cloud-upload-alt text-gray-400 text-2xl"></i>
+          </div>
+          <input class="hidden" id="footerLogo" type="file" accept="image/*">
+          <button type="button" id="uploadFooterLogoBtn" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-1 px-3 rounded inline-flex items-center">
+            <i class="fas fa-upload mr-2"></i>Upload Logo
+          </button>
+        </div>
+        <!-- Brand Name -->
+        <div class="mb-4">
+          <label class="block text-gray-700 text-sm font-bold mb-2" for="footerBrand">Brand Name</label>
+          <input class="shadow border rounded w-full py-2 px-3 text-gray-700" id="footerBrand" type="text" placeholder="Enter brand name">
+        </div>
+        <!-- Address -->
+        <div class="mb-4">
+          <label class="block text-gray-700 text-sm font-bold mb-2" for="footerAddress">Address</label>
+          <textarea class="shadow border rounded w-full py-2 px-3 text-gray-700" id="footerAddress" rows="2" placeholder="Enter address"></textarea>
+        </div>
+        <!-- Company Links -->
+        <div class="mb-4">
+          <label class="block text-gray-700 text-sm font-bold mb-2" for="footerCompanyLinks">Company Links (comma-separated)</label>
+          <input class="shadow border rounded w-full py-2 px-3 text-gray-700" id="footerCompanyLinks" type="text" placeholder="Home, About, Services">
+        </div>
+        <!-- Explore Links -->
+        <div class="mb-4">
+          <label class="block text-gray-700 text-sm font-bold mb-2" for="footerExploreLinks">Explore Links (comma-separated)</label>
+          <input class="shadow border rounded w-full py-2 px-3 text-gray-700" id="footerExploreLinks" type="text" placeholder="News, Careers">
+        </div>
+        <!-- Support Links -->
+        <div class="mb-4">
+          <label class="block text-gray-700 text-sm font-bold mb-2" for="footerSupportLinks">Support Links (comma-separated)</label>
+          <input class="shadow border rounded w-full py-2 px-3 text-gray-700" id="footerSupportLinks" type="text" placeholder="Contact">
+        </div>
+        <!-- Policy Links -->
+        <div class="mb-4">
+          <label class="block text-gray-700 text-sm font-bold mb-2" for="footerPolicyLinks">Policy Links (comma-separated)</label>
+          <input class="shadow border rounded w-full py-2 px-3 text-gray-700" id="footerPolicyLinks" type="text" placeholder="Terms & Conditions, Privacy Policy, Cookies Policy">
+        </div>
+        <!-- Social Links -->
+        <div class="mb-4">
+          <label class="block text-gray-700 text-sm font-bold mb-2" for="footerSocialLinks">Social Links (comma-separated, specify icon - linkedin, facebook, x-twitter, instagram, youtube)</label>
+          <input class="shadow border rounded w-full py-2 px-3 text-gray-700" id="footerSocialLinks" type="text" placeholder="linkedin, facebook, x-twitter, instagram, youtube">
+        </div>
+        <!-- Copyright -->
+        <div class="mb-4">
+          <label class="block text-gray-700 text-sm font-bold mb-2" for="footerCopyright">Copyright Text</label>
+          <input class="shadow border rounded w-full py-2 px-3 text-gray-700" id="footerCopyright" type="text" placeholder="© 2025 Media City Qatar">
+        </div>
+        <!-- Status Toggle -->
+        <div class="mb-4 flex items-center">
+          <div class="relative inline-block w-10 mr-2 align-middle select-none">
+            <input type="checkbox" name="footerStatus" id="footerStatus" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" checked/>
+            <label for="footerStatus" class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+          </div>
+          <label class="text-gray-700 text-sm font-bold" for="footerStatus">Active Footer</label>
+        </div>
+      </form>
+      <div class="flex justify-end pt-2">
+        <button class="px-4 py-2 rounded-lg bg-gray-300 text-gray-800 hover:bg-gray-400 mr-2" id="footerCancelBtn">Cancel</button>
+        <button class="px-4 py-2 rounded-lg bg-[#03A89C] text-white hover:bg-[#03887C]" id="saveFooterBtn">Save Footer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+    // Footer Modal Show/Hide
+document.getElementById('addFooterBtn').onclick = function() {
+  document.getElementById('addFooterModal').classList.remove('opacity-0', 'pointer-events-none');
+  document.getElementById('addFooterModal').classList.add('opacity-100');
+  document.getElementById('footerForm').reset();
+  document.getElementById('footerLogoPreview').innerHTML = '<i class="fas fa-cloud-upload-alt text-gray-400 text-2xl"></i>';
+};
+
+document.getElementById('footerModalClose').onclick = function() {
+  document.getElementById('addFooterModal').classList.add('opacity-0', 'pointer-events-none');
+  document.getElementById('addFooterModal').classList.remove('opacity-100');
+};
+
+document.getElementById('footerCancelBtn').onclick = function() {
+  document.getElementById('addFooterModal').classList.add('opacity-0', 'pointer-events-none');
+  document.getElementById('addFooterModal').classList.remove('opacity-100');
+};
+
+// Logo Upload Preview
+document.getElementById('uploadFooterLogoBtn').onclick = function() {
+  document.getElementById('footerLogo').click();
+};
+document.getElementById('footerLogo').onchange = function(e) {
+  if (e.target.files && e.target.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      document.getElementById('footerLogoPreview').innerHTML = 
+        `<img src="${ev.target.result}" class="h-12 w-auto rounded" alt="Footer Logo" />`;
+    };
+    reader.readAsDataURL(e.target.files[0]);
+  }
+};
+
+// Save Footer Entry
+document.getElementById('saveFooterBtn').onclick = function() {
+  // Gather data from modal
+  const logo = document.getElementById('footerLogoPreview').querySelector('img') ? document.getElementById('footerLogoPreview').querySelector('img').src : '';
+  const brand = document.getElementById('footerBrand').value;
+  const address = document.getElementById('footerAddress').value;
+  const companyLinks = document.getElementById('footerCompanyLinks').value;
+  const exploreLinks = document.getElementById('footerExploreLinks').value;
+  const supportLinks = document.getElementById('footerSupportLinks').value;
+  const policyLinks = document.getElementById('footerPolicyLinks').value;
+  const socialLinks = document.getElementById('footerSocialLinks').value;
+  const copyright = document.getElementById('footerCopyright').value;
+  const active = document.getElementById('footerStatus').checked;
+
+  // Add a new row to the table
+  const tbody = document.getElementById('footersTableBody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="px-4 py-4 whitespace-nowrap">
+      <div class="h-12 w-20 bg-gray-200 rounded flex items-center justify-center">
+        ${logo ? `<img src="${logo}" class="h-10 w-auto rounded"/>` : '<i class="fas fa-image text-gray-400"></i>'}
+      </div>
+    </td>
+    <td class="px-4 py-4 whitespace-nowrap">${brand}</td>
+    <td class="px-4 py-4 whitespace-nowrap">${address.replace(/\n/g, '<br>')}</td>
+    <td class="px-4 py-4 whitespace-nowrap">${companyLinks}</td>
+    <td class="px-4 py-4 whitespace-nowrap">${exploreLinks}</td>
+    <td class="px-4 py-4 whitespace-nowrap">${supportLinks}</td>
+    <td class="px-4 py-4 whitespace-nowrap">${policyLinks}</td>
+    <td class="px-4 py-4 whitespace-nowrap">${socialLinks}</td>
+    <td class="px-4 py-4 whitespace-nowrap">${copyright}</td>
+    <td class="px-4 py-4 whitespace-nowrap">
+      <div class="relative inline-block w-10 mr-2 align-middle select-none">
+        <input type="checkbox" name="toggleFooter" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" ${active ? 'checked' : ''}/>
+        <label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+      </div>
+      <span class="${active ? 'text-green-600' : 'text-red-600'}">${active ? 'Active' : 'Inactive'}</span>
+    </td>
+    <td class="px-4 py-4 whitespace-nowrap">
+      <button class="text-blue-500 hover:text-blue-700 mr-3"><i class="fas fa-edit"></i></button>
+      <button class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button>
+    </td>
+  `;
+  tbody.appendChild(tr);
+
+  // Hide modal
+  document.getElementById('addFooterModal').classList.add('opacity-0', 'pointer-events-none');
+  document.getElementById('addFooterModal').classList.remove('opacity-100');
+};
+
+// Optionally, add click handlers to Edit and Delete buttons later.
+// You would wire Edit to populate the modal for editing, and Delete to remove the row.
+
+
+</script>
+
+</body>
+
+</html>

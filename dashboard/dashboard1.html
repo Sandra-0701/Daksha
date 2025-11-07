@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>My Webcrumbs Plugin</title>
+        <style></style>
+    </head>
+    <body>
+        <div id="webcrumbs">
+            <div class="flex h-screen w-full bg-gray-100">
+                <div class="flex flex-col w-full max-w-6xl mx-auto bg-gray-100">
+                    <div class="flex w-full">
+                        <div class="w-1/5 bg-gray-600 text-white min-h-screen">
+                            <div class="flex flex-col items-center justify-center pt-10 pb-8">
+                                <div class="text-4xl font-bold mb-2">D</div>
+                                <div class="text-lg">Daksha CRM</div>
+                            </div>
+                            <div class="mt-8">
+                                <div class="flex items-center py-3 px-6 bg-blue-500">
+                                    <span class="material-symbols-outlined mr-3">dashboard</span> <span>Dashboard</span>
+                                </div>
+                                <div class="flex items-center py-3 px-6 hover:bg-gray-700 transition duration-200">
+                                    <span class="material-symbols-outlined mr-3">person</span> <span>Leads</span>
+                                </div>
+                                <div class="flex items-center py-3 px-6 hover:bg-gray-700 transition duration-200">
+                                    <span class="material-symbols-outlined mr-3">task</span> <span>Tasks</span>
+                                </div>
+                                <div class="flex items-center py-3 px-6 hover:bg-gray-700 transition duration-200">
+                                    <span class="material-symbols-outlined mr-3">bar_chart</span> <span>Reports</span>
+                                </div>
+                                <div class="flex items-center py-3 px-6 hover:bg-gray-700 transition duration-200">
+                                    <span class="material-symbols-outlined mr-3">settings</span> <span>Settings</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-4/5 bg-gray-100">
+                            <div class="bg-white w-full p-4 flex justify-between items-center shadow-sm">
+                                <div></div>
+                                <div class="flex items-center">
+                                    <div class="flex items-center mr-4">
+                                        <img
+                                            src="https://randomuser.me/api/portraits/men/32.jpg"
+                                            alt="Profile"
+                                            class="w-8 h-8 rounded-full"
+                                        />
+                                        <span class="ml-2 text-gray-600">John Doe</span>
+                                    </div>
+                                    <div class="relative mr-4">
+                                        <span class="material-symbols-outlined text-gray-500">notifications</span>
+                                        <span class="absolute top-0 right-0 h-2 w-2 rounded-full bg-red-500"></span>
+                                    </div>
+                                    <span class="material-symbols-outlined text-gray-500">settings</span>
+                                </div>
+                            </div>
+                            <div class="p-6 bg-gray-100">
+                                <div class="mb-1">
+                                    <h1 class="text-2xl font-semibold text-gray-800">Welcome, John Doe!</h1>
+                                    <p class="text-sm text-gray-500">Tuesday, Oct 26, 2023</p>
+                                </div>
+                                <div class="grid grid-cols-3 gap-4 mt-6">
+                                    <div class="bg-white p-4 rounded-lg shadow-sm">
+                                        <h2 class="text-md text-gray-600 mb-2">Total Leads</h2>
+                                        <div class="flex items-center justify-between">
+                                            <div class="text-2xl font-semibold">1,250</div>
+                                            <div class="text-green-500">
+                                                <span class="material-symbols-outlined">arrow_upward</span>
+                                            </div>
+                                        </div>
+                                        <div class="mt-2 flex items-center">
+                                            <span class="text-green-500 text-sm mr-4"
+                                                ><span class="material-symbols-outlined text-xs">check_circle</span> 8%
+                                                this month</span
+                                            >
+                                            <span class="text-green-500 text-sm">+15% this month</span>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg shadow-sm">
+                                        <h2 class="text-md text-gray-600 mb-2">Revenue Pipeline</h2>
+                                        <div class="flex items-center justify-between">
+                                            <div class="text-2xl font-semibold">$450,000</div>
+                                            <div class="flex items-center">
+                                                <div class="mr-2">120</div>
+                                                <span class="material-symbols-outlined text-gray-400">diamond</span>
+                                            </div>
+                                        </div>
+                                        <div class="mt-2 flex items-center">
+                                            <span class="text-orange-500 text-sm mr-4"
+                                                ><span class="material-symbols-outlined text-xs">arrow_right</span> +9%
+                                                this month</span
+                                            >
+                                            <span class="text-red-500 text-sm">-5% this month</span>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg shadow-sm">
+                                        <h2 class="text-md text-gray-600 mb-2">Closed Deals</h2>
+                                        <div class="flex items-center justify-between">
+                                            <div class="text-2xl font-semibold">35</div>
+                                            <div class="flex">
+                                                <div class="text-blue-500 mr-1">
+                                                    <span class="material-symbols-outlined">arrow_downward</span>
+                                                </div>
+                                                <div class="text-green-500 mr-1">
+                                                    <span class="material-symbols-outlined">arrow_upward</span>
+                                                </div>
+                                                <div>
+                                                    <span class="material-symbols-outlined text-gray-400"
+                                                        >insert_chart</span
+                                                    >
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-2 flex items-center">
+                                            <span class="text-blue-500 text-sm mr-4">-5% this month</span>
+                                            <span class="text-green-500 text-sm">+20% yesterday</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4 mt-4">
+                                    <div class="bg-white p-4 rounded-lg shadow-sm">
+                                        <div class="flex justify-between items-center mb-4">
+                                            <h2 class="text-md font-medium text-gray-700">Sales Pipeline Stage</h2>
+                                            <span class="material-symbols-outlined text-gray-400">timer</span>
+                                        </div>
+                                        <div class="flex justify-between items-end h-52">
+                                            <div class="flex flex-col items-center">
+                                                <div
+                                                    class="w-12 h-28 bg-gradient-to-t from-blue-300 to-blue-500 rounded-t-lg"
+                                                ></div>
+                                                <div class="text-xs text-gray-500 mt-2">New Leads</div>
+                                            </div>
+                                            <div class="flex flex-col items-center">
+                                                <div
+                                                    class="w-12 h-20 bg-gradient-to-t from-green-300 to-green-500 rounded-t-lg"
+                                                ></div>
+                                                <div class="text-xs text-gray-500 mt-2">Qualified</div>
+                                            </div>
+                                            <div class="flex flex-col items-center">
+                                                <div
+                                                    class="w-12 h-16 bg-gradient-to-t from-orange-300 to-orange-500 rounded-t-lg"
+                                                ></div>
+                                                <div class="text-xs text-gray-500 mt-2">Proposal</div>
+                                            </div>
+                                            <div class="flex flex-col items-center">
+                                                <div
+                                                    class="w-12 h-10 bg-gradient-to-t from-red-300 to-red-500 rounded-t-lg"
+                                                ></div>
+                                                <div class="text-xs text-gray-500 mt-2">Negotiation</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg shadow-sm">
+                                        <div class="flex justify-between items-center mb-4">
+                                            <h2 class="text-md font-medium text-gray-700">Monthly Revenue Trend</h2>
+                                            <span class="material-symbols-outlined text-gray-400">insert_chart</span>
+                                        </div>
+                                        <div class="h-52"><div data-chart="chart_0"></div></div>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg shadow-sm">
+                                        <div class="flex justify-between items-center mb-4">
+                                            <h2 class="text-md font-medium text-gray-700">Upcoming Tasks</h2>
+                                            <span class="material-symbols-outlined text-gray-400">task</span>
+                                        </div>
+                                        <div class="space-y-3">
+                                            <div class="flex items-center">
+                                                <input type="checkbox" class="h-4 w-4 mr-3 border-gray-300 rounded" />
+                                                <span class="text-sm text-gray-700">Call Jane Doe (Lead) - 2 PM</span>
+                                                <span class="material-symbols-outlined text-gray-400 ml-auto"
+                                                    >calendar_today</span
+                                                >
+                                            </div>
+                                            <div class="flex items-center">
+                                                <input type="checkbox" class="h-4 w-4 mr-3 border-gray-300 rounded" />
+                                                <span class="text-sm text-gray-700">Demo for Acme Corp - 4 PM</span>
+                                            </div>
+                                            <div class="flex items-center">
+                                                <input type="checkbox" class="h-4 w-4 mr-3 border-gray-300 rounded" />
+                                                <span class="text-sm text-gray-700"
+                                                    >Follow-up with Bob Smith - Tomorrow</span
+                                                >
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg shadow-sm">
+                                        <div class="flex justify-between items-center mb-4">
+                                            <h2 class="text-md font-medium text-gray-700">Recent Activities</h2>
+                                        </div>
+                                        <div class="space-y-3">
+                                            <div class="flex items-center">
+                                                <img
+                                                    src="https://randomuser.me/api/portraits/women/32.jpg"
+                                                    alt="User"
+                                                    class="w-8 h-8 rounded-full mr-3"
+                                                />
+                                                <span class="text-sm text-gray-700"
+                                                    >New lead &quot;Jane Doe&quot; assigned</span
+                                                >
+                                                <span class="material-symbols-outlined text-gray-400 ml-auto"
+                                                    >schedule</span
+                                                >
+                                            </div>
+                                            <div class="flex items-center">
+                                                <img
+                                                    src="https://randomuser.me/api/portraits/men/60.jpg"
+                                                    alt="User"
+                                                    class="w-8 h-8 rounded-full mr-3"
+                                                />
+                                                <span class="text-sm text-gray-700"
+                                                    >Deal &quot;Acme Corp moved to &quot;Proposal&quot;</span
+                                                >
+                                                <span class="material-symbols-outlined text-gray-400 ml-auto"
+                                                    >schedule</span
+                                                >
+                                            </div>
+                                            <div class="flex items-center">
+                                                <img
+                                                    src="https://randomuser.me/api/portraits/men/32.jpg"
+                                                    alt="User"
+                                                    class="w-8 h-8 rounded-full mr-3"
+                                                />
+                                                <span class="text-sm text-gray-700"
+                                                    >John commented on &quot;Project Alpha</span
+                                                >
+                                                <span class="material-symbols-outlined text-gray-400 ml-auto"
+                                                    >schedule</span
+                                                >
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                content: ["./src/**/*.{html,js}"],
+                theme: {
+                    name: "Fun",
+                    fontFamily: {
+                        sans: [
+                            "Open Sans",
+                            "ui-sans-serif",
+                            "system-ui",
+                            "sans-serif",
+                            '"Apple Color Emoji"',
+                            '"Segoe UI Emoji"',
+                            '"Segoe UI Symbol"',
+                            '"Noto Color Emoji"'
+                        ]
+                    },
+                    extend: {
+                        fontFamily: {
+                            title: [
+                                "Lato",
+                                "ui-sans-serif",
+                                "system-ui",
+                                "sans-serif",
+                                '"Apple Color Emoji"',
+                                '"Segoe UI Emoji"',
+                                '"Segoe UI Symbol"',
+                                '"Noto Color Emoji"'
+                            ],
+                            body: [
+                                "Open Sans",
+                                "ui-sans-serif",
+                                "system-ui",
+                                "sans-serif",
+                                '"Apple Color Emoji"',
+                                '"Segoe UI Emoji"',
+                                '"Segoe UI Symbol"',
+                                '"Noto Color Emoji"'
+                            ]
+                        },
+                        colors: {
+                            neutral: {
+                                50: "#611BF8",
+                                100: "#5E1AF1",
+                                200: "#5B19E9",
+                                300: "#5819E2",
+                                400: "#5518DA",
+                                500: "#5217D3",
+                                600: "#270B63",
+                                700: "#1D084A",
+                                800: "#130532",
+                                900: "#0A0319",
+                                DEFAULT: "#611BF8"
+                            },
+                            primary: {
+                                50: "#FDC6B7",
+                                100: "#FDB5A2",
+                                200: "#FC9D83",
+                                300: "#FB8464",
+                                400: "#FB6B45",
+                                500: "#FA5B30",
+                                600: "#E1522B",
+                                700: "#BC4424",
+                                800: "#96371D",
+                                900: "#702916",
+                                DEFAULT: "#FA5B30"
+                            }
+                        }
+                    },
+                    fontSize: {
+                        xs: ["15px", {lineHeight: "24px"}],
+                        sm: ["17.5px", {lineHeight: "26.25px"}],
+                        base: ["20px", {lineHeight: "32px"}],
+                        lg: ["22.5px", {lineHeight: "33.75px"}],
+                        xl: ["25px", {lineHeight: "35px"}],
+                        "2xl": ["30px", {lineHeight: "39px"}],
+                        "3xl": ["37.5px", {lineHeight: "45px"}],
+                        "4xl": ["45px", {lineHeight: "51.74999999999999px"}],
+                        "5xl": ["60px", {lineHeight: "66px"}],
+                        "6xl": ["75px", {lineHeight: "82.5px"}],
+                        "7xl": ["90px", {lineHeight: "94.5px"}],
+                        "8xl": ["120px", {lineHeight: "126px"}],
+                        "9xl": ["160px", {lineHeight: "168px"}]
+                    },
+                    borderRadius: {
+                        none: "0px",
+                        sm: "6px",
+                        DEFAULT: "12px",
+                        md: "18px",
+                        lg: "24px",
+                        xl: "36px",
+                        "2xl": "48px",
+                        "3xl": "72px",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        0: "0px",
+                        1: "5px",
+                        2: "10px",
+                        3: "15px",
+                        4: "20px",
+                        5: "25px",
+                        6: "30px",
+                        7: "35px",
+                        8: "40px",
+                        9: "45px",
+                        10: "50px",
+                        11: "55px",
+                        12: "60px",
+                        14: "70px",
+                        16: "80px",
+                        20: "100px",
+                        24: "120px",
+                        28: "140px",
+                        32: "160px",
+                        36: "180px",
+                        40: "200px",
+                        44: "220px",
+                        48: "240px",
+                        52: "260px",
+                        56: "280px",
+                        60: "300px",
+                        64: "320px",
+                        72: "360px",
+                        80: "400px",
+                        96: "480px",
+                        px: "1px",
+                        0.5: "2.5px",
+                        1.5: "7.5px",
+                        2.5: "12.5px",
+                        3.5: "17.5px"
+                    }
+                },
+                plugins: [],
+                important: "#webcrumbs"
+            }
+        </script>
+        <script>
+            new ApexCharts(document.querySelector('[data-chart="chart_0"]'), {
+                chart: {type: "line", width: "100%", height: "200", toolbar: {show: false}, zoom: {enabled: false}},
+                colors: ["#3B82F6"],
+                fill: {type: "gradient", gradient: {shade: "light", type: "vertical", opacityFrom: 0.3, opacityTo: 0}},
+                dataLabels: {enabled: false},
+                stroke: {curve: "smooth", width: 2},
+                grid: {show: true, borderColor: "#f1f1f1", strokeDashArray: 5},
+                markers: {size: 5, colors: ["#3B82F6"], strokeColors: "#fff", strokeWidth: 2},
+                xaxis: {categories: ["Jul", "Jul-1", "20%", "1-Dec", "15-Dec"], labels: {style: {colors: "#777"}}},
+                yaxis: {labels: {style: {colors: "#777"}}},
+                series: [{name: "Revenue", data: [3, 3, 5, 7, 9]}]
+            }).render()
+        </script>
+    </body>
+</html>

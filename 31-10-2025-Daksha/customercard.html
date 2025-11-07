@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Project Cards</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --success-color: #06ffa5;
+            --warning-color: #ffbe0b;
+            --danger-color: #fb5607;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --card-height: 580px; /* Fixed height for all cards */
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px 0;
+        }
+        
+        .customer-card {
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, height 0.4s ease;
+            margin-bottom: 30px;
+            overflow: hidden;
+            background-color: white;
+            height: var(--card-height);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .customer-card.expanded {
+            height: auto;
+            min-height: var(--card-height);
+        }
+        
+        .customer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header-custom {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            position: relative;
+            flex-shrink: 0;
+        }
+        
+        .customer-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .timeline-container {
+            padding: 20px;
+            position: relative;
+            flex-shrink: 0;
+        }
+        
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 30px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background-color: #e9ecef;
+            z-index: 1;
+        }
+        
+        .timeline-progress {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            height: 4px;
+            background-color: var(--success-color);
+            z-index: 2;
+            transition: width 0.5s ease;
+        }
+        
+        .timeline-item {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .timeline-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-item.completed .timeline-icon {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .timeline-item.active .timeline-icon {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 0 0 5px rgba(67, 97, 238, 0.2);
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(67, 97, 238, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(67, 97, 238, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(67, 97, 238, 0);
+            }
+        }
+        
+        .timeline-label {
+            font-size: 0.85rem;
+            color: #6c757d;
+            font-weight: 500;
+        }
+        
+        .timeline-item.completed .timeline-label {
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+        
+        .progress-container {
+            padding: 0 20px 20px;
+            flex-shrink: 0;
+        }
+        
+        .progress {
+            height: 10px;
+            border-radius: 5px;
+            background-color: #e9ecef;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 5px;
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+        }
+        
+        .card-body-custom {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .read-more-section {
+            border-top: 1px solid #e9ecef;
+            padding-top: 15px;
+            margin-top: auto;
+            flex-shrink: 0;
+        }
+        
+        .read-more-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            opacity: 0;
+        }
+        
+        .read-more-content.show {
+            max-height: 500px;
+            opacity: 1;
+            margin-top: 15px;
+        }
+        
+        .read-more-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 5px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .read-more-btn:hover {
+            color: var(--secondary-color);
+        }
+        
+        .read-more-btn i {
+            transition: transform 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .read-more-btn.expanded i {
+            transform: rotate(180deg);
+        }
+        
+        .project-details {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e9ecef;
+            flex-shrink: 0;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .detail-item i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-active {
+            background-color: rgba(6, 255, 165, 0.2);
+            color: #00a878;
+        }
+        
+        .status-pending {
+            background-color: rgba(255, 190, 11, 0.2);
+            color: #d69e2e;
+        }
+        
+        .status-completed {
+            background-color: rgba(67, 97, 238, 0.2);
+            color: var(--primary-color);
+        }
+        
+        /* Custom scrollbar for read more content */
+        .read-more-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .read-more-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 2px;
+        }
+        
+        .read-more-content::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 2px;
+        }
+        
+        .read-more-content::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="text-center mb-4">Customer Projects Dashboard</h2>
+        
+        <div class="row">
+            <!-- Customer Card 1 -->
+            <div class="col-lg-6 mb-4">
+                <div class="customer-card">
+                    <div class="card-header-custom">
+                        <div class="d-flex align-items-center">
+                            <div class="customer-avatar me-3">JD</div>
+                            <div>
+                                <h4 class="mb-0">John Doe</h4>
+                                <p class="mb-0 opacity-75">Premium Customer</p>
+                            </div>
+                            <div class="ms-auto">
+                                <span class="status-badge status-active">Active</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body-custom">
+                        <h5 class="mb-3">Brochure Design Project</h5>
+                        
+                        <div class="timeline-container">
+                            <div class="timeline">
+                                <div class="timeline-progress" style="width: 66%;"></div>
+                                <div class="timeline-item completed">
+                                    <div class="timeline-icon">
+                                        <i class="bi bi-file-earmark-text"></i>
+                                    </div>
+                                    <div class="timeline-label">Prepress</div>
+                                </div>
+                                <div class="timeline-item completed">
+                                    <div class="timeline-icon">
+                                        <i class="bi bi-printer"></i>
+                                    </div>
+                                    <div class="timeline-label">Press Printing</div>
+                                </div>
+                                <div class="timeline-item active">
+                                    <div class="timeline-icon">
+                                        <i class="bi bi-scissors"></i>
+                                    </div>
+                                    <div class="timeline-label">Cutting</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-icon">
+                                        <i class="bi bi-truck"></i>
+                                    </div>
+                                    <div class="timeline-label">Delivery</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-container">
+                            <div class="progress-info">
+                                <span>Project Progress</span>
+                                <span>66%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 66%;" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-details">
+                            <div class="detail-item">
+                                <i class="bi bi-calendar3"></i>
+                                <span>Started: June 15, 2023</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="bi bi-calendar-check"></i>
+                                <span>Deadline: July 30, 2023</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="bi bi-currency-dollar"></i>
+                                <span>Budget: $5,000</span>
+                            </div>
+                        </div>
+                        
+                        <div class="read-more-section">
+                            <button class="read-more-btn" onclick="toggleReadMore(this)">
+                                Read More <i class="bi bi-chevron-down"></i>
+                            </button>
+                            
+                            <div class="read-more-content">
+                                <p>This brochure design project includes creating a 12-page marketing brochure for John Doe's real estate business. The project involves high-quality printing on premium paper stock with special finishes. The client has requested a modern, elegant design that reflects their luxury brand positioning.</p>
+                                <p>The prepress phase involved initial concept development, multiple design revisions, and final approval. The press printing phase is using offset printing technology with CMYK colors plus a spot color for the logo. The cutting phase will involve precise die-cutting for custom shapes.</p>
+                                <p>Special attention is being paid to color accuracy and brand consistency throughout the brochure. Final quality inspection is scheduled for next week before moving to the delivery phase.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Customer Card 2 -->
+            <div class="col-lg-6 mb-4">
+                <div class="customer-card">
+                    <div class="card-header-custom">
+                        <div class="d-flex align-items-center">
+                            <div class="customer-avatar me-3">SM</div>
+                            <div>
+                                <h4 class="mb-0">Sarah Miller</h4>
+                                <p class="mb-0 opacity-75">Regular Customer</p>
+                            </div>
+                            <div class="ms-auto">
+                                <span class="status-badge status-pending">Pending</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body-custom">
+                        <h5 class="mb-3">Product Packaging Design</h5>
+                        
+                        <div class="timeline-container">
+                            <div class="timeline">
+                                <div class="timeline-progress" style="width: 33%;"></div>
+                                <div class="timeline-item completed">
+                                    <div class="timeline-icon">
+                                        <i class="bi bi-file-earmark-text"></i>
+                                    </div>
+                                    <div class="timeline-label">Prepress</div>
+                                </div>
+                                <div class="timeline-item active">
+                                    <div class="timeline-icon">
+                                        <i class="bi bi-printer"></i>
+                                    </div>
+                                    <div class="timeline-label">Press Printing</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-icon">
+                                        <i class="bi bi-scissors"></i>
+                                    </div>
+                                    <div class="timeline-label">Cutting</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-icon">
+                                        <i class="bi bi-box-seam"></i>
+                                    </div>
+                                    <div class="timeline-label">Packaging</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-container">
+                            <div class="progress-info">
+                                <span>Project Progress</span>
+                                <span>33%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 33%;" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-details">
+                            <div class="detail-item">
+                                <i class="bi bi-calendar3"></i>
+                                <span>Started: July 1, 2023</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="bi bi-calendar-check"></i>
+                                <span>Deadline: August 15, 2023</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="bi bi-currency-dollar"></i>
+                                <span>Budget: $3,500</span>
+                            </div>
+                        </div>
+                        
+                        <div class="read-more-section">
+                            <button class="read-more-btn" onclick="toggleReadMore(this)">
+                                Read More <i class="bi bi-chevron-down"></i>
+                            </button>
+                            
+                            <div class="read-more-content">
+                                <p>Sarah Miller's product packaging design involves creating custom boxes for her organic skincare line. The design emphasizes eco-friendly materials and minimalist aesthetics to align with the brand's values.</p>
+                                <p>The prepress phase included market research, brand analysis, and multiple design concepts. The selected design features earthy tones, simple typography, and a window cutout to showcase the product. The press printing phase will use soy-based inks on recycled cardboard.</p>
+                                <p>Special attention is being paid to sustainability aspects, including using biodegradable materials and minimal packaging to reduce environmental impact. The client is very particular about maintaining brand consistency across all product sizes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Customer Card 3 -->
+            <div class="col-lg-6 mb-4">
+                <div class="customer-card">
+                    <div class="card-header-custom">
+                        <div class="d-flex align-items-center">
+                            <div class="customer-avatar me-3">RJ</div>
+                            <div>
+                                <h4 class="mb-0">Robert Johnson</h4>
+                                <p class="mb-0 opacity-75">Premium Customer</p>
+                            </div>
+                            <div class="ms-auto">
+                                <span class="status-badge status-completed">Completed</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body-custom">
+                        <h5 class="mb-3">Corporate Stationery Set</h5>
+                        
+                        <div class="timeline-container">
+                            <div class="timeline">
+                                <div class="timeline-progress" style="width: 100%;"></div>
+                                <div class="timeline-item completed">
+                                    <div class="timeline-icon">
+                                        <i class="bi bi-file-earmark-text"></i>
+                                    </div>
+                                    <div class="timeline-label">Prepress</div>
+                                </div>
+                                <div class="timeline-item completed">
+                                    <div class="timeline-icon">
+                                        <i class="bi bi-printer"></i>
+                                    </div>
+                                    <div class="timeline-label">Press Printing</div>
+                                </div>
+                                <div class="timeline-item completed">
+                                    <div class="timeline-icon">
+                                        <i class="bi bi-scissors"></i>
+                                    </div>
+                                    <div class="timeline-label">Cutting</div>
+                                </div>
+                                <div class="timeline-item completed">
+                                    <div class="timeline-icon">
+                                        <i class="bi bi-truck"></i>
+                                    </div>
+                                    <div class="timeline-label">Delivery</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-container">
+                            <div class="progress-info">
+                                <span>Project Progress</span>
+                                <span>100%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-details">
+                            <div class="detail-item">
+                                <i class="bi bi-calendar3"></i>
+                                <span>Started: May 10, 2023</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="bi bi-calendar-check"></i>
+                                <span>Completed: June 20, 2023</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="bi bi-currency-dollar"></i>
+                                <span>Budget: $2,800</span>
+                            </div>
+                        </div>
+                        
+                        <div class="read-more-section">
+                            <button class="read-more-btn" onclick="toggleReadMore(this)">
+                                Read More <i class="bi bi-chevron-down"></i>
+                            </button>
+                            
+                            <div class="read-more-content">
+                                <p>Robert Johnson's corporate stationery set included business cards, letterheads, envelopes, and notepads. The design reflects his law firm's professional image with a clean, classic layout and premium paper stock.</p>
+                                <p>The project was completed ahead of schedule with exceptional quality. The client was particularly pleased with the embossed logo on the business cards and the watermark on the letterheads. All items were delivered in custom packaging with the firm's branding.</p>
+                                <p>Client feedback was extremely positive, leading to additional orders for seasonal greeting cards and presentation folders. The quality control team noted this project as a benchmark for future corporate stationery projects.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Customer Card 4 -->
+            <div class="col-lg-6 mb-4">
+                <div class="customer-card">
+                    <div class="card-header-custom">
+                        <div class="d-flex align-items-center">
+                            <div class="customer-avatar me-3">EW</div>
+                            <div>
+                                <h4 class="mb-0">Emily Wilson</h4>
+                                <p class="mb-0 opacity-75">New Customer</p>
+                            </div>
+                            <div class="ms-auto">
+                                <span class="status-badge status-active">Active</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body-custom">
+                        <h5 class="mb-3">Event Invitation Cards</h5>
+                        
+                        <div class="timeline-container">
+                            <div class="timeline">
+                                <div class="timeline-progress" style="width: 0%;"></div>
+                                <div class="timeline-item active">
+                                    <div class="timeline-icon">
+                                        <i class="bi bi-file-earmark-text"></i>
+                                    </div>
+                                    <div class="timeline-label">Prepress</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-icon">
+                                        <i class="bi bi-printer"></i>
+                                    </div>
+                                    <div class="timeline-label">Press Printing</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-icon">
+                                        <i class="bi bi-scissors"></i>
+                                    </div>
+                                    <div class="timeline-label">Cutting</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-icon">
+                                        <i class="bi bi-envelope"></i>
+                                    </div>
+                                    <div class="timeline-label">Mailing</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-container">
+                            <div class="progress-info">
+                                <span>Project Progress</span>
+                                <span>0%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-details">
+                            <div class="detail-item">
+                                <i class="bi bi-calendar3"></i>
+                                <span>Started: July 10, 2023</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="bi bi-calendar-check"></i>
+                                <span>Deadline: August 25, 2023</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="bi bi-currency-dollar"></i>
+                                <span>Budget: $1,500</span>
+                            </div>
+                        </div>
+                        
+                        <div class="read-more-section">
+                            <button class="read-more-btn" onclick="toggleReadMore(this)">
+                                Read More <i class="bi bi-chevron-down"></i>
+                            </button>
+                            
+                            <div class="read-more-content">
+                                <p>Emily Wilson's event invitation cards are for a charity gala she's organizing. The design needs to be elegant and formal while conveying the importance of the cause.</p>
+                                <p>The prepress phase will involve creating multiple design options with gold foil accents and premium paper samples. The client has requested a custom envelope design with matching RSVP cards. The project includes 250 invitation sets with personalized printing for each recipient.</p>
+                                <p>Special attention will be paid to the calligraphy style for guest names and the embossing technique for the charity logo. The client is very particular about the quality of the paper stock as it needs to reflect the premium nature of the event.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        function toggleReadMore(button) {
+            // Find the closest parent card
+            const card = button.closest('.customer-card');
+            const content = button.nextElementSibling;
+            
+            // Toggle the content visibility
+            content.classList.toggle('show');
+            button.classList.toggle('expanded');
+            card.classList.toggle('expanded');
+            
+            // Update button text and icon
+            if (button.classList.contains('expanded')) {
+                button.innerHTML = 'Read Less <i class="bi bi-chevron-up"></i>';
+            } else {
+                button.innerHTML = 'Read More <i class="bi bi-chevron-down"></i>';
+            }
+        }
+    </script>
+</body>
+</html>

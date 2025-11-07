@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Production Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: Arial, sans-serif;
+    }
+
+    .main-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .section-card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 15px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    /* Customer Dropdown */
+    .customer-selector {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .customer-selector label {
+      font-weight: 500;
+      color: #555;
+      min-width: 100px;
+    }
+
+    .customer-selector select {
+      flex: 1;
+      max-width: 400px;
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+
+    .customer-info {
+      display: flex;
+      gap: 20px;
+      padding: 12px;
+      background: #f5f5f5;
+      border-radius: 4px;
+      margin-bottom: 15px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    /* Jobs Table */
+    .jobs-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 250px;
+    }
+
+    .search-box input {
+      padding-left: 30px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding-right: 10px;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 10px;
+      top: 8px;
+      color: #999;
+    }
+
+    .jobs-table {
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .jobs-table table {
+      margin-bottom: 0;
+    }
+
+    .jobs-table th {
+      background: #f8f9fa;
+      font-weight: 600;
+      color: #555;
+      border-bottom: 1px solid #ddd;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+
+    .jobs-table td {
+      padding: 10px 12px;
+      vertical-align: middle;
+      border-bottom: 1px solid #eee;
+    }
+
+    .job-row {
+      cursor: pointer;
+    }
+
+    .job-row:hover {
+      background-color: #f8f9fa;
+    }
+
+    .job-row.selected {
+      background-color: #e3f2fd;
+    }
+
+    .status-badge {
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .status-new { background: #fff3cd; color: #856404; }
+    .status-quotation { background: #cce5ff; color: #004085; }
+    .status-approved { background: #d4edda; color: #155724; }
+    .status-production { background: #e2e3e5; color: #383d41; }
+    .status-completed { background: #d1ecf1; color: #0c5460; }
+
+    .priority-badge {
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+
+    .priority-high { background: #ffebee; color: #c62828; }
+    .priority-medium { background: #fff8e1; color: #f57c00; }
+    .priority-low { background: #e8f5e9; color: #2e7d32; }
+
+    /* Horizontal Workflow */
+    .process-container {
+      display: none;
+    }
+
+    .process-container.show {
+      display: block;
+    }
+
+    .process-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .process-job-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .process-job-id {
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    .workflow-container {
+      overflow-x: auto;
+      padding: 20px 0;
+    }
+
+    .workflow-steps {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      min-width: 900px;
+      position: relative;
+    }
+
+    .workflow-step {
+      flex: 1;
+      position: relative;
+      min-width: 150px;
+    }
+
+    .workflow-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 75px;
+      right: -50%;
+      height: 2px;
+      background-color: #ddd;
+      z-index: 1;
+    }
+
+    .workflow-step.completed:not(:last-child)::after {
+      background-color: #28a745;
+    }
+
+    .workflow-step.active:not(:last-child)::after {
+      background: linear-gradient(to right, #28a745 50%, #ddd 50%);
+    }
+
+    .step-header {
+      text-align: center;
+      cursor: pointer;
+      padding: 5px;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+    }
+
+    .step-header:hover {
+      background-color: #f0f0f0;
+    }
+
+    .step-node {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+      font-size: 1.5rem;
+      color: white;
+      background-color: #ddd;
+      z-index: 2;
+      position: relative;
+    }
+
+    .step-node.completed {
+      background-color: #28a745;
+    }
+
+    .step-node.active {
+      background-color: #007bff;
+    }
+
+    .step-node.pending {
+      background-color: #6c757d;
+    }
+
+    .step-title {
+      font-weight: 600;
+      color: #333;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+    }
+
+    .step-status {
+      font-size: 0.75rem;
+      color: #666;
+      margin-bottom: 5px;
+    }
+
+    .step-arrow {
+      font-size: 1rem;
+      color: #666;
+      transition: transform 0.3s ease;
+      display: inline-block;
+    }
+
+    .step-arrow.expanded {
+      transform: rotate(180deg);
+    }
+
+    .step-details {
+      margin-top: 15px;
+      padding: 15px;
+      background: #f8f9fa;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      /* Always reserve space */
+      min-height: 50px;
+      /* Hide content but maintain space */
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .step-details.show {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      font-weight: 500;
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+      color: #555;
+    }
+
+    .form-control, .form-select {
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 0.9rem;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+
+    .form-check {
+      margin-bottom: 8px;
+    }
+
+    .step-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+      padding-top: 10px;
+      border-top: 1px solid #ddd;
+    }
+
+    .btn {
+      padding: 6px 15px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #007bff;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 30px;
+      color: #999;
+    }
+
+    .empty-state i {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      opacity: 0.5;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .customer-selector {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .customer-selector select {
+        max-width: 100%;
+      }
+      
+      .customer-info {
+        flex-direction: column;
+        gap: 8px;
+      }
+      
+      .jobs-controls {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+      }
+      
+      .search-box {
+        width: 100%;
+      }
+      
+      .workflow-step {
+        min-width: 120px;
+      }
+      
+      .step-node {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-container">
+    <!-- Customer Selection -->
+    <div class="section-card">
+      <div class="section-title">
+        <i class="bi bi-person-badge me-2"></i>Customer Selection
+      </div>
+      
+      <div class="customer-selector">
+        <label for="customerSelect">Select Customer:</label>
+        <select id="customerSelect" class="form-select">
+          <option value="">-- Choose a Customer --</option>
+        </select>
+      </div>
+      
+      <div id="customerInfo" style="display: none;">
+        <div class="customer-info">
+          <div class="info-item">
+            <i class="bi bi-telephone"></i>
+            <span id="customerContact"></span>
+          </div>
+          <div class="info-item">
+            <i class="bi bi-envelope"></i>
+            <span id="customerEmail"></span>
+          </div>
+          <div class="info-item">
+            <i class="bi bi-geo-alt"></i>
+            <span id="customerAddress"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Jobs Table -->
+    <div class="section-card" id="jobsSection" style="display: none;">
+      <div class="section-title">
+        <i class="bi bi-folder-fill me-2"></i>Jobs
+      </div>
+      
+      <div class="jobs-controls">
+        <div class="search-box">
+          <i class="bi bi-search"></i>
+          <input type="text" class="form-control" id="jobSearch" placeholder="Search jobs...">
+        </div>
+        <div>
+          <span class="badge bg-primary" id="jobCount">0 jobs</span>
+        </div>
+      </div>
+      
+      <div class="jobs-table">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>Job ID</th>
+              <th>Job Name</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Priority</th>
+              <th>Due Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="jobsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Process Section - Horizontal Workflow -->
+    <div class="section-card process-container" id="processSection">
+      <div class="process-header">
+        <div>
+          <div class="process-job-title" id="processJobTitle">Select a Job</div>
+          <div class="process-job-id" id="processJobId"></div>
+        </div>
+        <button class="btn btn-secondary" onclick="closeProcess()">
+          <i class="bi bi-x-lg"></i> Close Process
+        </button>
+      </div>
+      
+      <div class="workflow-container">
+        <div class="workflow-steps" id="workflowSteps"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sample Data
+    const customers = [
+      { id: 1, name: "Rajesh Prints", contact: "9876543210", email: "rajesh@prints.com", address: "Mumbai, Maharashtra" },
+      { id: 2, name: "Jaya Graphics", contact: "9887766554", email: "jaya@graphics.com", address: "Delhi, NCR" },
+      { id: 3, name: "ABC Press", contact: "9900112233", email: "info@abcpress.com", address: "Bangalore, Karnataka" },
+      { id: 4, name: "Digital Solutions", contact: "9988776655", email: "contact@digitalsol.com", address: "Chennai, Tamil Nadu" },
+      { id: 5, name: "Print Master", contact: "9876543221", email: "print@master.com", address: "Pune, Maharashtra" },
+    ];
+
+    // Generate jobs for each customer
+    const generateJobs = (customerId) => {
+      const jobTypes = ['Brochure', 'Banner', 'Visiting Card', 'Poster', 'Sticker', 'Catalog', 'Magazine', 'Book'];
+      const statuses = ['New', 'Quotation', 'Approved', 'Production', 'Completed'];
+      const priorities = ['High', 'Medium', 'Low'];
+      const jobs = [];
+      
+      const jobCount = Math.floor(Math.random() * 20) + 10; // 10-30 jobs per customer
+      
+      for (let i = 1; i <= jobCount; i++) {
+        const dueDate = new Date();
+        dueDate.setDate(dueDate.getDate() + Math.floor(Math.random() * 60));
+        
+        jobs.push({
+          id: `JOB${customerId}${String(i).padStart(3, '0')}`,
+          name: `${jobTypes[Math.floor(Math.random() * jobTypes.length)]} - Order #${i}`,
+          type: jobTypes[Math.floor(Math.random() * jobTypes.length)],
+          status: statuses[Math.floor(Math.random() * statuses.length)],
+          priority: priorities[Math.floor(Math.random() * priorities.length)],
+          dueDate: dueDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+        });
+      }
+      return jobs;
+    };
+
+    const allJobs = {
+      1: generateJobs(1),
+      2: generateJobs(2),
+      3: generateJobs(3),
+      4: generateJobs(4),
+      5: generateJobs(5),
+    };
+
+    // Process steps template
+    const processSteps = [
+      {
+        id: 'quotation',
+        name: 'Quotation',
+        status: 'completed',
+        icon: 'bi-calculator',
+        fields: [
+          { label: 'Quantity', type: 'input', value: '1000' },
+          { label: 'Paper Type', type: 'select', value: 'Glossy', options: ['Glossy', 'Matte', 'Recycled'] },
+          { label: 'Size', type: 'input', value: 'A4' },
+          { label: 'Rate per unit', type: 'input', value: '₹25' }
+        ]
+      },
+      {
+        id: 'approval',
+        name: 'Approval',
+        status: 'completed',
+        icon: 'bi-check-circle',
+        fields: [
+          { label: 'Design Approved', type: 'checkbox', checked: true },
+          { label: 'Quotation Approved', type: 'checkbox', checked: true },
+          { label: 'Advance Paid', type: 'checkbox', checked: true }
+        ]
+      },
+      {
+        id: 'prepress',
+        name: 'Pre-Press',
+        status: 'active',
+        icon: 'bi-gear',
+        fields: [
+          { label: 'Paper Size', type: 'select', value: 'A4', options: ['A4', 'A3', 'A5', 'Custom'] },
+          { label: 'Paper Quality (GSM)', type: 'select', value: '170', options: ['130', '170', '200', '250'] },
+          { label: 'Lamination', type: 'checkbox', checked: false },
+          { label: 'Lamination Type', type: 'select', value: 'None', options: ['None', 'Matte', 'Glossy'] },
+          { label: 'Foil Stamping', type: 'checkbox', checked: false },
+          { label: 'UV Coating', type: 'checkbox', checked: false }
+        ]
+      },
+      {
+        id: 'printing',
+        name: 'Printing',
+        status: 'pending',
+        icon: 'bi-printer',
+        fields: [
+          { label: 'Printing Method', type: 'select', value: 'Offset', options: ['Offset', 'Digital', 'Screen'] },
+          { label: 'Colors', type: 'select', value: '4 Color (CMYK)', options: ['1 Color', '2 Color', '4 Color (CMYK)', 'Pantone'] },
+          { label: 'Estimated Time', type: 'input', value: '2 hours' },
+          { label: 'Machine No.', type: 'select', value: 'Machine 1', options: ['Machine 1', 'Machine 2', 'Machine 3'] }
+        ]
+      },
+      {
+        id: 'postpress',
+        name: 'Post-Press',
+        status: 'pending',
+        icon: 'bi-scissors',
+        fields: [
+          { label: 'Folding Required', type: 'checkbox', checked: true },
+          { label: 'Stitching Required', type: 'checkbox', checked: false },
+          { label: 'Binding Required', type: 'checkbox', checked: false },
+          { label: 'Cutting Required', type: 'checkbox', checked: true },
+          { label: 'Packing Type', type: 'select', value: 'Standard', options: ['Standard', 'Premium', 'Custom'] }
+        ]
+      },
+      {
+        id: 'delivery',
+        name: 'Delivery',
+        status: 'pending',
+        icon: 'bi-truck',
+        fields: [
+          { label: 'Delivery Method', type: 'select', value: 'Courier', options: ['Courier', 'Self Pickup', 'Delivery Boy'] },
+          { label: 'Delivery Address', type: 'textarea', value: '' },
+          { label: 'Delivery Date', type: 'date', value: '' },
+          { label: 'Special Instructions', type: 'textarea', value: '' }
+        ]
+      }
+    ];
+
+    let selectedCustomer = null;
+    let selectedJob = null;
+    let currentJobs = [];
+    let currentlyOpenStep = null;
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      populateCustomerDropdown();
+      setupEventListeners();
+    });
+
+    // Populate customer dropdown
+    function populateCustomerDropdown() {
+      const select = document.getElementById('customerSelect');
+      customers.forEach(customer => {
+        const option = document.createElement('option');
+        option.value = customer.id;
+        option.textContent = customer.name;
+        select.appendChild(option);
+      });
+    }
+
+    // Setup event listeners
+    function setupEventListeners() {
+      document.getElementById('customerSelect').addEventListener('change', function(e) {
+        const customerId = parseInt(e.target.value);
+        if (customerId) {
+          selectCustomer(customerId);
+        } else {
+          resetCustomerSelection();
+        }
+      });
+
+      document.getElementById('jobSearch').addEventListener('input', function(e) {
+        filterJobs(e.target.value);
+      });
+    }
+
+    // Select customer
+    function selectCustomer(customerId) {
+      selectedCustomer = customers.find(c => c.id === customerId);
+      currentJobs = allJobs[customerId] || [];
+      
+      // Show customer info
+      document.getElementById('customerInfo').style.display = 'block';
+      document.getElementById('customerContact').textContent = selectedCustomer.contact;
+      document.getElementById('customerEmail').textContent = selectedCustomer.email;
+      document.getElementById('customerAddress').textContent = selectedCustomer.address;
+      
+      // Show jobs section
+      document.getElementById('jobsSection').style.display = 'block';
+      
+      // Render jobs
+      renderJobs();
+    }
+    function resetCustomerSelection() {
+      selectedCustomer = null;
+      currentJobs = [];
+      currentlyOpenStep = null;
+      document.getElementById('customerInfo').style.display = 'none';
+      document.getElementById('jobsSection').style.display = 'none';
+      closeProcess();
+    }
+
+    function renderJobs(jobs = currentJobs) {
+      const tbody = document.getElementById('jobsTableBody');
+      document.getElementById('jobCount').textContent = `${jobs.length} jobs`;
+      
+      if (jobs.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="text-center py-4">
+              <div class="empty-state">
+                <i class="bi bi-inbox"></i>
+                <p>No jobs found</p>
+              </div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+      
+      tbody.innerHTML = jobs.map(job => `
+        <tr class="job-row ${selectedJob?.id === job.id ? 'selected' : ''}" 
+            onclick="selectJob('${job.id}')">
+          <td><strong>${job.id}</strong></td>
+          <td>${job.name}</td>
+          <td>${job.type}</td>
+          <td><span class="status-badge status-${job.status.toLowerCase()}">${job.status}</span></td>
+          <td><span class="priority-badge priority-${job.priority.toLowerCase()}">${job.priority}</span></td>
+          <td>${job.dueDate}</td>
+          <td>
+            <button class="btn btn-sm btn-primary" onclick="event.stopPropagation(); viewProcess('${job.id}')">
+              <i class="bi bi-gear"></i> Process
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function filterJobs(searchTerm) {
+      if (!searchTerm) {
+        renderJobs();
+        return;
+      }
+      
+      const filtered = currentJobs.filter(job => 
+        job.id.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        job.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        job.type.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+      
+      renderJobs(filtered);
+    }
+
+    function selectJob(jobId) {
+      selectedJob = currentJobs.find(j => j.id === jobId);
+      renderJobs();
+    }
+
+    function viewProcess(jobId) {
+      const job = currentJobs.find(j => j.id === jobId);
+      if (!job) return;
+      
+      selectedJob = job;
+      currentlyOpenStep = null; 
+      
+      document.getElementById('processJobTitle').textContent = job.name;
+      document.getElementById('processJobId').textContent = `Job ID: ${job.id}`;
+      
+      document.getElementById('processSection').classList.add('show');
+      
+      renderWorkflowSteps();
+      
+      document.getElementById('processSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderWorkflowSteps() {
+      const container = document.getElementById('workflowSteps');
+      
+      container.innerHTML = processSteps.map(step => `
+        <div class="workflow-step ${step.status}">
+          <div class="step-header" onclick="toggleStep('${step.id}')">
+            <div class="step-node ${step.status}">
+              <i class="bi ${step.icon}"></i>
+            </div>
+            <div class="step-title">${step.name}</div>
+            <div class="step-status">${step.status}</div>
+            <div class="step-arrow" id="arrow-${step.id}">
+              <i class="bi bi-chevron-down"></i>
+            </div>
+          </div>
+          <div class="step-details" id="step-${step.id}">
+            ${renderStepFields(step.fields)}
+            ${step.status === 'active' ? `
+              <div class="step-actions">
+                <button class="btn btn-primary" onclick="completeStep('${step.id}')">
+                  <i class="bi bi-check-circle"></i> Complete Step
+                </button>
+                <button class="btn btn-secondary" onclick="saveStep('${step.id}')">
+                  <i class="bi bi-save"></i> Save Progress
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Toggle step - Accordion behavior
+    function toggleStep(stepId) {
+      if (currentlyOpenStep && currentlyOpenStep !== stepId) {
+        const currentDetails = document.getElementById(`step-${currentlyOpenStep}`);
+        const currentArrow = document.getElementById(`arrow-${currentlyOpenStep}`);
+        if (currentDetails) {
+          currentDetails.classList.remove('show');
+        }
+        if (currentArrow) {
+          currentArrow.classList.remove('expanded');
+        }
+      }
+      
+      const stepDetails = document.getElementById(`step-${stepId}`);
+      const stepArrow = document.getElementById(`arrow-${stepId}`);
+      
+      if (stepDetails.classList.contains('show')) {
+        stepDetails.classList.remove('show');
+        stepArrow.classList.remove('expanded');
+        currentlyOpenStep = null;
+      } else {
+        stepDetails.classList.add('show');
+        stepArrow.classList.add('expanded');
+        currentlyOpenStep = stepId;
+      }
+    }
+
+    function renderStepFields(fields) {
+      return fields.map(field => {
+        switch(field.type) {
+          case 'input':
+            return `
+              <div class="form-group">
+                <label class="form-label">${field.label}</label>
+                <input type="text" class="form-control" value="${field.value || ''}" 
+                       ${field.status === 'completed' ? 'disabled' : ''}>
+              </div>
+            `;
+          case 'textarea':
+            return `
+              <div class="form-group">
+                <label class="form-label">${field.label}</label>
+                <textarea class="form-control" rows="3" 
+                          ${field.status === 'completed' ? 'disabled' : ''}>${field.value || ''}</textarea>
+              </div>
+            `;
+          case 'select':
+            return `
+              <div class="form-group">
+                <label class="form-label">${field.label}</label>
+                <select class="form-select" ${field.status === 'completed' ? 'disabled' : ''}>
+                  ${field.options.map(opt => 
+                    `<option value="${opt}" ${opt === field.value ? 'selected' : ''}>${opt}</option>`
+                  ).join('')}
+                </select>
+              </div>
+            `;
+          case 'checkbox':
+            return `
+              <div class="form-group">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" 
+                         ${field.checked ? 'checked' : ''} 
+                         ${field.status === 'completed' ? 'disabled' : ''}>
+                  <label class="form-check-label">${field.label}</label>
+                </div>
+              </div>
+            `;
+          case 'date':
+            return `
+              <div class="form-group">
+                <label class="form-label">${field.label}</label>
+                <input type="date" class="form-control" value="${field.value || ''}" 
+                       ${field.status === 'completed' ? 'disabled' : ''}>
+              </div>
+            `;
+          default:
+            return '';
+        }
+      }).join('');
+    }
+
+    function completeStep(stepId) {
+      alert(`Step "${stepId}" marked as complete!`);
+  
+    }
+
+    function saveStep(stepId) {
+      alert(`Step "${stepId}" progress saved!`);
+   
+    }
+
+    function closeProcess() {
+      document.getElementById('processSection').classList.remove('show');
+      selectedJob = null;
+      currentlyOpenStep = null;
+      renderJobs();
+    }
+  </script>
+</body>
+</html>

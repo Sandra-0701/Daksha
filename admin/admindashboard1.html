@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <div class="flex h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-[#0b1f3a] text-white flex flex-col">
+      <div class="p-6 text-xl font-bold">Menu</div>
+      <nav class="flex-1 px-4 space-y-3">
+        <a href="#" class="flex items-center space-x-3 hover:bg-gray-700 p-2 rounded">
+          <span>🏠</span><span>Home</span>
+        </a>
+        <a href="#" class="flex items-center space-x-3 hover:bg-gray-700 p-2 rounded">
+          <span>👤</span><span>User account</span>
+        </a>
+        <a href="#" class="flex items-center space-x-3 hover:bg-gray-700 p-2 rounded">
+          <span>📊</span><span>Charts</span>
+        </a>
+        <a href="#" class="flex items-center space-x-3 hover:bg-gray-700 p-2 rounded">
+          <span>✉️</span><span>Email</span>
+        </a>
+        <a href="#" class="flex items-center space-x-3 hover:bg-gray-700 p-2 rounded">
+          <span>📅</span><span>Calendar</span>
+        </a>
+        <a href="#" class="flex items-center space-x-3 hover:bg-gray-700 p-2 rounded">
+          <span>🖼️</span><span>Gallery</span>
+        </a>
+        <a href="#" class="flex items-center space-x-3 hover:bg-gray-700 p-2 rounded">
+          <span>📍</span><span>Maps</span>
+        </a>
+        <a href="#" class="flex items-center space-x-3 hover:bg-gray-700 p-2 rounded">
+          <span>🔗</span><span>Icons</span>
+        </a>
+        <a href="#" class="flex items-center space-x-3 hover:bg-gray-700 p-2 rounded">
+          <span>📄</span><span>Documents</span>
+        </a>
+        <a href="#" class="flex items-center space-x-3 hover:bg-gray-700 p-2 rounded">
+          <span>✍️</span><span>Editor</span>
+        </a>
+        <a href="#" class="flex items-center space-x-3 hover:bg-gray-700 p-2 rounded">
+          <span>🔍</span><span>Search</span>
+        </a>
+        <a href="#" class="flex items-center space-x-3 hover:bg-gray-700 p-2 rounded">
+          <span>ℹ️</span><span>About</span>
+        </a>
+        <a href="#" class="flex items-center space-x-3 hover:bg-gray-700 p-2 rounded">
+          <span>📞</span><span>Contact</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 overflow-y-auto">
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">Dashboard</h1>
+        <div class="text-right">
+          <img src="https://dummyimage.com/120x40/000/fff&text=DAKSHA+Logo" class="h-10" alt="Logo">
+        </div>
+      </div>
+
+      <!-- Top Grid Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-6">
+        <div class="bg-yellow-400 text-white p-4 rounded shadow">
+          <h2 class="font-semibold">Total Customers</h2>
+          <p class="text-2xl font-bold">20</p>
+        </div>
+        <div class="bg-cyan-500 text-white p-4 rounded shadow">
+          <h2 class="font-semibold">Quotations Sent</h2>
+          <p>6 Pending / 5 Accepted / 1 Rejected</p>
+        </div>
+        <div class="bg-purple-500 text-white p-4 rounded shadow">
+          <h2 class="font-semibold">Invoices</h2>
+          <p>4 Proforma / 2 Final</p>
+        </div>
+        <div class="bg-red-500 text-white p-4 rounded shadow">
+          <h2 class="font-semibold">Payments</h2>
+          <p>12 Received / 3 Pending / 2 Credit</p>
+        </div>
+        <div class="bg-blue-400 text-white p-4 rounded shadow">
+          <h2 class="font-semibold">Jobs in Progress</h2>
+          <p>5 Pre-Press / 3 Press / 4 Post-Press</p>
+        </div>
+        <div class="bg-orange-500 text-white p-4 rounded shadow">
+          <h2 class="font-semibold">Pre-Press</h2>
+          <p>5</p>
+        </div>
+        <div class="bg-pink-400 text-white p-4 rounded shadow">
+          <h2 class="font-semibold">Press</h2>
+          <p>3 Press</p>
+        </div>
+        <div class="bg-red-600 text-white p-4 rounded shadow">
+          <h2 class="font-semibold">Deliveries</h2>
+          <p>10 Completed / 2 Pending</p>
+        </div>
+      </div>
+
+      <!-- Process Tracker -->
+      <div class="bg-white p-6 rounded shadow mb-6">
+        <h2 class="text-lg font-bold mb-4">Process Tracker</h2>
+        <div class="grid grid-cols-2 md:grid-cols-6 gap-4 text-white font-semibold text-center">
+          <div class="bg-yellow-400 p-3 rounded">Customer Added<br>20</div>
+          <div class="bg-cyan-400 p-3 rounded">Quotation Sent<br>6</div>
+          <div class="bg-purple-500 p-3 rounded">Proforma Invoice<br>5</div>
+          <div class="bg-green-500 p-3 rounded">Full Payment / Credit<br>6</div>
+          <div class="bg-indigo-500 p-3 rounded">Payment Update<br>2</div>
+          <div class="bg-orange-500 p-3 rounded">Press<br>Update Payment</div>
+        </div>
+      </div>
+
+      <!-- Notifications and Upcoming -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-yellow-400 text-white p-4 rounded shadow">
+          <h2 class="font-semibold">Notifications</h2>
+          <p>2 payments overdue</p>
+          <p>3 deliveries scheduled today</p>
+        </div>
+        <div class="bg-cyan-500 text-white p-4 rounded shadow">
+          <h2 class="font-semibold">Upcoming Deliveries</h2>
+          <p>Order #1234</p>
+          <p>Order #5679</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>My Webcrumbs Plugin</title>
+        <style>
+            @import url(https://fonts.googleapis.com/css2?family=Lato&display=swap);
+            @import url(https://fonts.googleapis.com/css2?family=Open+Sans&display=swap);
+            @import url(https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined);
+        </style>
+    </head>
+    <body>
+        <div id="webcrumbs">
+            <div class="max-w-3xl mx-auto border border-blue-500 p-6 bg-white">
+                <div class="grid grid-cols-12 gap-4">
+                    <div class="col-span-6">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-yellow-100 p-1 border border-yellow-300">
+                                <span class="material-symbols-outlined text-yellow-700">description</span>
+                            </div>
+                            <span class="text-yellow-700 text-xl font-semibold">GimBooks</span>
+                        </div>
+                        <div class="text-xs mt-2">
+                            <p>Sender</p>
+                            <p>[Street Address]</p>
+                            <p>[City, ST ZIP]</p>
+                            <p>Website: somedomian.com</p>
+                            <p>Phone: (000-000-0000)</p>
+                            <p>Fax: (000-000-0000)</p>
+                            <p>Prepared by: [salesperson name]</p>
+                        </div>
+                    </div>
+                    <div class="col-span-6">
+                        <div class="text-right">
+                            <p class="text-blue-600 text-2xl font-bold">QUOTE</p>
+                            <div class="grid grid-cols-2 gap-2 mt-2 text-sm">
+                                <div class="text-right">DATE</div>
+                                <div class="border border-blue-300 px-2 py-1 text-right">01-05-2014</div>
+                                <div class="text-right">QUOTE #</div>
+                                <div class="border border-blue-300 px-2 py-1 text-right">[12345]</div>
+                                <div class="text-right">CUSTOMER ID</div>
+                                <div class="border border-blue-300 px-2 py-1 text-right">[12]</div>
+                                <div class="text-right">VALID UNTIL</div>
+                                <div class="border border-blue-300 px-2 py-1 text-right">31-05-2014</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <div class="bg-blue-600 text-white px-2 py-1"><p>CUSTOMER</p></div>
+                    <div class="text-sm p-2">
+                        <p>[Name]</p>
+                        <p>[Company Name]</p>
+                        <p>[Street Address]</p>
+                        <p>[City, ST ZIP]</p>
+                        <p>[Phone]</p>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <div class="grid grid-cols-12 bg-blue-600 text-white">
+                        <div class="col-span-8 px-2 py-1">DESCRIPTION</div>
+                        <div class="col-span-2 px-2 py-1 text-center border-l border-white">TAXED</div>
+                        <div class="col-span-2 px-2 py-1 text-right">AMOUNT</div>
+                    </div>
+                    <div class="grid grid-cols-12 border-b border-blue-200">
+                        <div class="col-span-8 px-2 py-1 border-l border-r border-blue-200">[Service Fee]</div>
+                        <div class="col-span-2 px-2 py-1 text-center border-r border-blue-200"></div>
+                        <div class="col-span-2 px-2 py-1 text-right border-r border-blue-200">230.00</div>
+                    </div>
+                    <div class="grid grid-cols-12 border-b border-blue-200">
+                        <div class="col-span-8 px-2 py-1 border-l border-r border-blue-200">
+                            [Labor] 3 hours at $15/hr
+                        </div>
+                        <div class="col-span-2 px-2 py-1 text-center border-r border-blue-200"></div>
+                        <div class="col-span-2 px-2 py-1 text-right border-r border-blue-200">45.00</div>
+                    </div>
+                    <div class="grid grid-cols-12 border-b border-blue-200">
+                        <div class="col-span-8 px-2 py-1 border-l border-r border-blue-200">[Parts]</div>
+                        <div class="col-span-2 px-2 py-1 text-center border-r border-blue-200">X</div>
+                        <div class="col-span-2 px-2 py-1 text-right border-r border-blue-200">345.00</div>
+                    </div>
+                    <div class="grid grid-cols-12 border-b border-blue-200">
+                        <div class="col-span-8 px-2 py-1 border-l border-r border-blue-200">New client discount</div>
+                        <div class="col-span-2 px-2 py-1 text-center border-r border-blue-200"></div>
+                        <div class="col-span-2 px-2 py-1 text-right border-r border-blue-200">(50.00)</div>
+                    </div>
+                    <div class="grid grid-cols-12 border-b border-blue-200">
+                        <div class="col-span-8 px-2 py-3 border-l border-r border-blue-200"></div>
+                        <div class="col-span-2 px-2 py-3 border-r border-blue-200"></div>
+                        <div class="col-span-2 px-2 py-3 border-r border-blue-200"></div>
+                    </div>
+                    <div class="grid grid-cols-12 border-b border-blue-200">
+                        <div class="col-span-8 px-2 py-3 border-l border-r border-blue-200"></div>
+                        <div class="col-span-2 px-2 py-3 border-r border-blue-200"></div>
+                        <div class="col-span-2 px-2 py-3 border-r border-blue-200"></div>
+                    </div>
+                    <div class="grid grid-cols-12 border-b border-blue-200">
+                        <div class="col-span-8 px-2 py-3 border-l border-r border-blue-200"></div>
+                        <div class="col-span-2 px-2 py-3 border-r border-blue-200"></div>
+                        <div class="col-span-2 px-2 py-3 border-r border-blue-200"></div>
+                    </div>
+                    <div class="grid grid-cols-12 border-b border-blue-200">
+                        <div class="col-span-8 px-2 py-3 border-l border-r border-blue-200"></div>
+                        <div class="col-span-2 px-2 py-3 border-r border-blue-200"></div>
+                        <div class="col-span-2 px-2 py-3 border-r border-blue-200"></div>
+                    </div>
+                    <div class="grid grid-cols-12 border-b border-blue-200">
+                        <div class="col-span-8 px-2 py-3 border-l border-r border-blue-200"></div>
+                        <div class="col-span-2 px-2 py-3 border-r border-blue-200"></div>
+                        <div class="col-span-2 px-2 py-3 border-r border-blue-200"></div>
+                    </div>
+                    <div class="grid grid-cols-12 border-b border-blue-200">
+                        <div class="col-span-8 px-2 py-3 border-l border-r border-blue-200"></div>
+                        <div class="col-span-2 px-2 py-3 border-r border-blue-200"></div>
+                        <div class="col-span-2 px-2 py-3 border-r border-blue-200"></div>
+                    </div>
+                    <div class="grid grid-cols-12">
+                        <div class="col-span-8"></div>
+                        <div class="col-span-2 px-2 py-1 text-right">Subtotal</div>
+                        <div class="col-span-2 px-2 py-1 text-right border-r border-blue-200">800.00</div>
+                    </div>
+                    <div class="grid grid-cols-12">
+                        <div class="col-span-8"></div>
+                        <div class="col-span-2 px-2 py-1 text-right">Taxable</div>
+                        <div class="col-span-2 px-2 py-1 text-right border-r border-blue-200">345.00</div>
+                    </div>
+                    <div class="grid grid-cols-12">
+                        <div class="col-span-8"></div>
+                        <div class="col-span-2 px-2 py-1 text-right">Tax rate</div>
+                        <div class="col-span-2 px-2 py-1 text-right border-r border-blue-200">6.25%</div>
+                    </div>
+                    <div class="grid grid-cols-12">
+                        <div class="col-span-8"></div>
+                        <div class="col-span-2 px-2 py-1 text-right">Tax due</div>
+                        <div class="col-span-2 px-2 py-1 text-right border-r border-blue-200">21.56</div>
+                    </div>
+                    <div class="grid grid-cols-12">
+                        <div class="col-span-8"></div>
+                        <div class="col-span-2 px-2 py-1 text-right">Other</div>
+                        <div class="col-span-2 px-2 py-1 text-right border-r border-blue-200">-</div>
+                    </div>
+                    <div class="grid grid-cols-12">
+                        <div class="col-span-8"></div>
+                        <div class="col-span-2 px-2 py-1 text-right font-bold bg-blue-600 text-white">TOTAL</div>
+                        <div class="col-span-2 px-2 py-1 text-right font-bold bg-yellow-300 border-r border-blue-200">
+                            $ 821.56
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <div class="bg-blue-600 text-white px-2 py-1"><p>TERMS AND CONDITIONS</p></div>
+                    <div class="text-xs p-2">
+                        <p>1. Customer will be billed after indicating acceptance of this quote.</p>
+                        <p>2. Payment will be due prior to delivery of service and goods.</p>
+                        <p>3. Please fax or mail the signed price quote to the address above.</p>
+                        <p>(Customer Acceptance (sign below):</p>
+                    </div>
+                </div>
+                <div class="mt-4 border-t border-gray-300 pt-2">
+                    <p class="text-xs">Print Name: ___________________________</p>
+                </div>
+                <div class="mt-8 text-center text-xs">
+                    <p>If you have any questions about this price quote, please contact</p>
+                    <p>[Name, Phone #, E-mail]</p>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                content: ["./src/**/*.{html,js}"],
+                theme: {
+                    name: "Fun",
+                    fontFamily: {
+                        sans: [
+                            "Open Sans",
+                            "ui-sans-serif",
+                            "system-ui",
+                            "sans-serif",
+                            '"Apple Color Emoji"',
+                            '"Segoe UI Emoji"',
+                            '"Segoe UI Symbol"',
+                            '"Noto Color Emoji"'
+                        ]
+                    },
+                    extend: {
+                        fontFamily: {
+                            title: [
+                                "Lato",
+                                "ui-sans-serif",
+                                "system-ui",
+                                "sans-serif",
+                                '"Apple Color Emoji"',
+                                '"Segoe UI Emoji"',
+                                '"Segoe UI Symbol"',
+                                '"Noto Color Emoji"'
+                            ],
+                            body: [
+                                "Open Sans",
+                                "ui-sans-serif",
+                                "system-ui",
+                                "sans-serif",
+                                '"Apple Color Emoji"',
+                                '"Segoe UI Emoji"',
+                                '"Segoe UI Symbol"',
+                                '"Noto Color Emoji"'
+                            ]
+                        },
+                        colors: {
+                            neutral: {
+                                50: "#611BF8",
+                                100: "#5E1AF1",
+                                200: "#5B19E9",
+                                300: "#5819E2",
+                                400: "#5518DA",
+                                500: "#5217D3",
+                                600: "#270B63",
+                                700: "#1D084A",
+                                800: "#130532",
+                                900: "#0A0319",
+                                DEFAULT: "#611BF8"
+                            },
+                            primary: {
+                                50: "#FDC6B7",
+                                100: "#FDB5A2",
+                                200: "#FC9D83",
+                                300: "#FB8464",
+                                400: "#FB6B45",
+                                500: "#FA5B30",
+                                600: "#E1522B",
+                                700: "#BC4424",
+                                800: "#96371D",
+                                900: "#702916",
+                                DEFAULT: "#FA5B30"
+                            }
+                        }
+                    },
+                    fontSize: {
+                        xs: ["15px", {lineHeight: "24px"}],
+                        sm: ["17.5px", {lineHeight: "26.25px"}],
+                        base: ["20px", {lineHeight: "32px"}],
+                        lg: ["22.5px", {lineHeight: "33.75px"}],
+                        xl: ["25px", {lineHeight: "35px"}],
+                        "2xl": ["30px", {lineHeight: "39px"}],
+                        "3xl": ["37.5px", {lineHeight: "45px"}],
+                        "4xl": ["45px", {lineHeight: "51.74999999999999px"}],
+                        "5xl": ["60px", {lineHeight: "66px"}],
+                        "6xl": ["75px", {lineHeight: "82.5px"}],
+                        "7xl": ["90px", {lineHeight: "94.5px"}],
+                        "8xl": ["120px", {lineHeight: "126px"}],
+                        "9xl": ["160px", {lineHeight: "168px"}]
+                    },
+                    borderRadius: {
+                        none: "0px",
+                        sm: "6px",
+                        DEFAULT: "12px",
+                        md: "18px",
+                        lg: "24px",
+                        xl: "36px",
+                        "2xl": "48px",
+                        "3xl": "72px",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        0: "0px",
+                        1: "5px",
+                        2: "10px",
+                        3: "15px",
+                        4: "20px",
+                        5: "25px",
+                        6: "30px",
+                        7: "35px",
+                        8: "40px",
+                        9: "45px",
+                        10: "50px",
+                        11: "55px",
+                        12: "60px",
+                        14: "70px",
+                        16: "80px",
+                        20: "100px",
+                        24: "120px",
+                        28: "140px",
+                        32: "160px",
+                        36: "180px",
+                        40: "200px",
+                        44: "220px",
+                        48: "240px",
+                        52: "260px",
+                        56: "280px",
+                        60: "300px",
+                        64: "320px",
+                        72: "360px",
+                        80: "400px",
+                        96: "480px",
+                        px: "1px",
+                        0.5: "2.5px",
+                        1.5: "7.5px",
+                        2.5: "12.5px",
+                        3.5: "17.5px"
+                    }
+                },
+                plugins: [],
+                important: "#webcrumbs"
+            }
+        </script>
+    </body>
+</html>

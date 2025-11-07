@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Card — Exact Design</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #000000;
+      font-family: sans-serif;
+      padding: 30px;
+    }
+
+    .card-custom {
+      background-color: #ffffff;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      max-width: 380px;
+      margin: auto;
+      padding: 24px;
+    }
+
+    .card-custom h5 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .card-custom .sub-info {
+      color: #6c6c6c;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .card-custom .highlight {
+      font-style: italic;
+      font-weight: 600;
+      color: #6a5339;
+      margin-bottom: 8px;
+    }
+
+    .card-custom .desc {
+      color: #6c757d;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+   
+
+    .divider {
+      border-top: 1px solid rgba(0, 0, 0, 0.12);
+      margin: 12px 0;
+    }
+
+    .details-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .details-list li {
+      font-size: 1rem;
+      color: #000;
+      margin-bottom: 6px;
+    }
+
+    .card-footer {
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .footer-icons {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px; 
+    }
+
+    .footer-icons button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #4f4f4f;
+      font-size: 1.25rem;
+      transition: color 0.2s ease;
+    }
+
+    .footer-icons button:hover {
+      color: #0d6efd;
+    }
+
+    .action-toggle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .action-toggle .toggle-btn {
+      background: none;
+      border: none;
+      color: #198754;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .action-toggle .toggle-btn i {
+      font-size: 1.4rem;
+      margin-bottom: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-custom">
+    <h5>Premium Wireless Earbuds</h5>
+    
+    <div class="highlight">Exceptional Audio Clarity</div>
+    <div class="sub-info">Model: AE-153 / SKU: 98765</div>
+    <div class="desc">
+      Experience immersive sound with active noise cancellation and ergonomic design for all-day comfort.
+    </div>
+
+    <div class="divider"></div>
+
+    <ul class="details-list">
+      <li><strong>Quantity:</strong> 3</li>
+      <li><strong>Price:</strong> ₹12999</li>
+    </ul>
+
+    <div class="divider"></div>
+
+    <div class="card-footer">
+      <div class="footer-icons">
+        <button class="btn-edit" title="Edit">
+          <i class="fa-solid fa-pen-to-square"></i>
+        </button>
+
+        <div class="action-toggle">
+          <button id="toggleBtn" class="toggle-btn" title="Toggle Action">
+            <i id="toggleIcon" class="fa-solid fa-toggle-on"></i>
+          </button>
+        </div>
+
+        <button class="btn-delete text-danger" title="Delete">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const toggleBtn = document.getElementById('toggleBtn');
+    const toggleIcon = document.getElementById('toggleIcon');
+    let isOn = true;
+
+    toggleBtn.addEventListener('click', () => {
+      isOn = !isOn;
+      if (isOn) {
+        toggleIcon.classList.remove('fa-toggle-off');
+        toggleIcon.classList.add('fa-toggle-on');
+        toggleIcon.style.color = '#198754';
+      } else {
+        toggleIcon.classList.remove('fa-toggle-on');
+        toggleIcon.classList.add('fa-toggle-off');
+        toggleIcon.style.color = '#6c757d';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Exact Dashboard (Tailwind + Font Awesome)</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root { --sidebar-bg: #0d2740; }
+    body { font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+    /* sub-card small arrow between boxes for wide screens */
+    .connector {
+      width: 36px;
+      height: 36px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:transparent;
+      color: #cbd5e1;
+    }
+    /* nicer shadows like screenshot */
+    .card-shadow { box-shadow: 0 6px 18px rgba(16,24,40,0.08); }
+    .sidebar-icon { width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center; }
+    /* thin rounded corners like screenshot */
+    .rounded-md-sm { border-radius: 12px; }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <div class="flex">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-[color:var(--sidebar-bg)] text-white min-h-screen p-6 flex flex-col">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="bg-white/10 p-2 rounded inline-flex items-center justify-center">
+          <i class="fa-solid fa-print text-white"></i>
+        </div>
+        <div>
+          <div class="text-lg font-semibold">DAKSHA</div>
+          <div class="text-xs text-white/70">Print & Pack</div>
+        </div>
+      </div>
+
+      <nav class="flex-1">
+        <ul class="space-y-2">
+          <li>
+            <a href="#" class="flex items-center gap-3 p-2 rounded hover:bg-white/5">
+              <span class="sidebar-icon"><i class="fa-solid fa-house"></i></span>
+              <span>Home</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 p-2 rounded hover:bg-white/5">
+              <span class="sidebar-icon"><i class="fa-solid fa-user"></i></span>
+              <span>User account</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 p-2 rounded hover:bg-white/5">
+              <span class="sidebar-icon"><i class="fa-solid fa-chart-simple"></i></span>
+              <span>Charts</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 p-2 rounded hover:bg-white/5">
+              <span class="sidebar-icon"><i class="fa-solid fa-envelope"></i></span>
+              <span>Email</span>
+            </a>
+          </li>
+          <!-- more items (kept consistent with screenshot) -->
+          <li><a href="#" class="flex items-center gap-3 p-2 rounded hover:bg-white/5"><span class="sidebar-icon"><i class="fa-solid fa-calendar"></i></span><span>Calendar</span></a></li>
+          <li><a href="#" class="flex items-center gap-3 p-2 rounded hover:bg-white/5"><span class="sidebar-icon"><i class="fa-solid fa-image"></i></span><span>Gallery</span></a></li>
+          <li><a href="#" class="flex items-center gap-3 p-2 rounded hover:bg-white/5"><span class="sidebar-icon"><i class="fa-solid fa-map-pin"></i></span><span>Maps</span></a></li>
+          <li><a href="#" class="flex items-center gap-3 p-2 rounded hover:bg-white/5"><span class="sidebar-icon"><i class="fa-solid fa-icons"></i></span><span>Icons</span></a></li>
+          <li><a href="#" class="flex items-center gap-3 p-2 rounded hover:bg-white/5"><span class="sidebar-icon"><i class="fa-solid fa-file-lines"></i></span><span>Documents</span></a></li>
+          <li><a href="#" class="flex items-center gap-3 p-2 rounded hover:bg-white/5"><span class="sidebar-icon"><i class="fa-solid fa-pen-to-square"></i></span><span>Editor</span></a></li>
+          <li><a href="#" class="flex items-center gap-3 p-2 rounded hover:bg-white/5"><span class="sidebar-icon"><i class="fa-solid fa-magnifying-glass"></i></span><span>Search</span></a></li>
+          <li><a href="#" class="flex items-center gap-3 p-2 rounded hover:bg-white/5"><span class="sidebar-icon"><i class="fa-solid fa-circle-info"></i></span><span>About</span></a></li>
+          <li><a href="#" class="flex items-center gap-3 p-2 rounded hover:bg-white/5"><span class="sidebar-icon"><i class="fa-solid fa-phone"></i></span><span>Contact</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="flex-1 p-6">
+      <!-- Header -->
+      <header class="flex items-center justify-between mb-6">
+        <h1 class="text-3xl font-bold text-slate-800">Dashboard</h1>
+        <div class="flex items-center gap-4">
+          <div class="text-right mr-4 hidden md:block">
+            <div class="text-sm text-slate-500">Welcome back</div>
+            <div class="text-base font-medium">Admin</div>
+          </div>
+          <img src="https://via.placeholder.com/120x50?text=Logo" alt="logo" class="h-10"/>
+        </div>
+      </header>
+
+      <!-- GRID: top cards (full width) -->
+      <section class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-6">
+
+        <!-- Row 1: 4 cards (each md:col-span-3) -->
+        <div class="col-span-1 md:col-span-3 bg-[#f6c84a] text-white p-5 rounded-md-sm card-shadow">
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="text-sm opacity-90">Total Customers</div>
+              <div class="text-3xl font-bold mt-2">20</div>
+            </div>
+            <div class="text-3xl opacity-90"><i class="fa-solid fa-user"></i></div>
+          </div>
+        </div>
+
+        <div class="col-span-1 md:col-span-3 bg-[#17c1bb] text-white p-5 rounded-md-sm card-shadow">
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="text-sm opacity-90">Quotations Sent</div>
+              <div class="text-sm mt-2">6 Pending / 5 Accepted / 1 Rejected</div>
+            </div>
+            <div class="text-3xl opacity-90"><i class="fa-solid fa-file-lines"></i></div>
+          </div>
+        </div>
+
+        <div class="col-span-1 md:col-span-3 bg-[#7b61ff] text-white p-5 rounded-md-sm card-shadow">
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="text-sm opacity-90">Invoices</div>
+              <div class="text-sm mt-2">4 Proforma / 2 Final</div>
+            </div>
+            <div class="text-3xl opacity-90"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+          </div>
+        </div>
+
+        <div class="col-span-1 md:col-span-3 bg-[#ef4444] text-white p-5 rounded-md-sm card-shadow">
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="text-sm opacity-90">Payments</div>
+              <div class="text-sm mt-2">12 Received / 3 Pending / 2 Credit</div>
+            </div>
+            <div class="text-3xl opacity-90"><i class="fa-solid fa-credit-card"></i></div>
+          </div>
+        </div>
+
+        <!-- Row 2: second line of 4 cards -->
+        <div class="col-span-1 md:col-span-3 bg-[#43a5ff] text-white p-5 rounded-md-sm card-shadow">
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="text-sm opacity-90">Jobs in Progress</div>
+              <div class="text-sm mt-2">5 Pre-Press / 3 Press / 4 Post-Press</div>
+            </div>
+            <div class="text-3xl opacity-90"><i class="fa-solid fa-cogs"></i></div>
+          </div>
+        </div>
+
+        <div class="col-span-1 md:col-span-3 bg-[#ff8a2d] text-white p-5 rounded-md-sm card-shadow">
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="text-sm opacity-90">Pre-Press</div>
+              <div class="text-2xl font-bold mt-2">5</div>
+            </div>
+            <div class="text-3xl opacity-90"><i class="fa-solid fa-print"></i></div>
+          </div>
+        </div>
+
+        <div class="col-span-1 md:col-span-3 bg-[#ff5fb7] text-white p-5 rounded-md-sm card-shadow">
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="text-sm opacity-90">Press</div>
+              <div class="text-2xl font-bold mt-2">3</div>
+            </div>
+            <div class="text-3xl opacity-90"><i class="fa-solid fa-industry"></i></div>
+          </div>
+        </div>
+
+        <div class="col-span-1 md:col-span-3 bg-[#d63a30] text-white p-5 rounded-md-sm card-shadow">
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="text-sm opacity-90">Deliveries</div>
+              <div class="text-sm mt-2">10 Completed / 2 Pending</div>
+            </div>
+            <div class="text-3xl opacity-90"><i class="fa-solid fa-truck"></i></div>
+          </div>
+        </div>
+
+        <!-- Process Tracker (left wide) -->
+        <div class="col-span-1 md:col-span-9 bg-white p-6 rounded-md-sm card-shadow">
+          <h3 class="text-lg font-semibold mb-4">Process Tracker</h3>
+
+          <!-- a 3x2 grid of mini process boxes (2 rows x 3 columns) -->
+          <div class="grid grid-cols-2 md:grid-cols-6 gap-4">
+            <!-- each item spans 2 columns on md -> three items per row -->
+            <div class="col-span-1 md:col-span-2 bg-[#f6c84a] text-white p-4 rounded card-shadow flex items-center justify-between">
+              <div>
+                <div class="text-sm font-medium">Customer Added</div>
+                <div class="text-xl font-bold mt-1">20</div>
+              </div>
+              <div class="text-2xl opacity-90"><i class="fa-solid fa-user"></i></div>
+            </div>
+
+            <div class="col-span-1 md:col-span-2 bg-[#17c1bb] text-white p-4 rounded card-shadow flex items-center justify-between">
+              <div>
+                <div class="text-sm font-medium">Quotation Sent</div>
+                <div class="text-xl font-bold mt-1">6</div>
+              </div>
+              <div class="text-2xl opacity-90"><i class="fa-solid fa-file-lines"></i></div>
+            </div>
+
+            <div class="col-span-1 md:col-span-2 bg-[#7b61ff] text-white p-4 rounded card-shadow flex items-center justify-between">
+              <div>
+                <div class="text-sm font-medium">Proforma Invoice</div>
+                <div class="text-xl font-bold mt-1">5</div>
+              </div>
+              <div class="text-2xl opacity-90"><i class="fa-solid fa-file-invoice"></i></div>
+            </div>
+
+            <div class="col-span-1 md:col-span-2 bg-[#6ad36b] text-white p-4 rounded card-shadow flex items-center justify-between">
+              <div>
+                <div class="text-sm font-medium">Full Payment / Credit</div>
+                <div class="text-xl font-bold mt-1">6</div>
+              </div>
+              <div class="text-2xl opacity-90"><i class="fa-solid fa-money-bill-wave"></i></div>
+            </div>
+
+            <div class="col-span-1 md:col-span-2 bg-[#43a5ff] text-white p-4 rounded card-shadow flex items-center justify-between">
+              <div>
+                <div class="text-sm font-medium">Payment Update</div>
+                <div class="text-xl font-bold mt-1">2</div>
+              </div>
+              <div class="text-2xl opacity-90"><i class="fa-solid fa-credit-card"></i></div>
+            </div>
+
+            <div class="col-span-1 md:col-span-2 bg-[#ff8a2d] text-white p-4 rounded card-shadow flex items-center justify-between">
+              <div>
+                <div class="text-sm font-medium">Press</div>
+                <div class="text-xl font-bold mt-1">Update</div>
+              </div>
+              <div class="text-2xl opacity-90"><i class="fa-solid fa-print"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: Notifications + Upcoming Deliveries (stacked) -->
+        <div class="col-span-1 md:col-span-3 flex flex-col gap-4">
+          <div class="bg-[#f6c84a] text-white p-5 rounded-md-sm card-shadow">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-sm font-semibold">Notifications</div>
+                <div class="text-sm mt-2 opacity-90">2 payments overdue</div>
+                <div class="text-sm mt-1 opacity-90">3 deliveries scheduled today</div>
+              </div>
+              <div class="text-3xl opacity-90"><i class="fa-solid fa-bell"></i></div>
+            </div>
+          </div>
+
+          <div class="bg-[#17c1bb] text-white p-5 rounded-md-sm card-shadow">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-sm font-semibold">Upcoming Deliveries</div>
+                <div class="text-sm mt-2 opacity-90">Order #1234</div>
+                <div class="text-sm mt-1 opacity-90">Order #5679</div>
+              </div>
+              <div class="text-3xl opacity-90"><i class="fa-solid fa-truck"></i></div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+</body>
+</html>

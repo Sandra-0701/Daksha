@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login/Logout Toggle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Hide the checkbox input */
+      #toggle {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    
+<div
+  id=""
+  class="flex items-center text-gray-600 mb-3 hover:text-blue-500 transition-colors cursor-pointer"
+>
+  <div class="flex items-center bg-white p-4 rounded-full shadow-md">
+      <!-- Hidden checkbox -->
+      <input type="checkbox" id="toggle" />
+
+      <!-- Toggle Button -->
+      <label for="toggle" class="relative cursor-pointer w-32 h-10">
+        <!-- Track -->
+        <div
+          id="track"
+          class="w-full h-full bg-gray-300 rounded-full shadow-inner transition-all duration-300 overflow-hidden flex items-center justify-center"
+        >
+          <!-- Dynamic Text -->
+          <span
+            id="toggle-text"
+            class="text-sm font-medium text-indigo-600 transition-all duration-300"
+            >Login</span
+          >
+        </div>
+        <!-- Thumb -->
+        <div
+          id="thumb"
+          class="absolute top-0.5 left-0.5 w-9 h-9 bg-white rounded-full shadow-md transition-all duration-300"
+        ></div>
+      </label>
+    </div>
+</div>
+
+    <script>
+      const toggle = document.getElementById("toggle");
+      const toggleText = document.getElementById("toggle-text");
+      const track = document.getElementById("track");
+      const thumb = document.getElementById("thumb");
+
+      function updateToggle() {
+        if (toggle.checked) {
+          toggleText.textContent = "Logout";
+          toggleText.classList.replace("text-indigo-600", "text-white");
+          track.classList.replace("bg-gray-300", "bg-indigo-500");
+          thumb.style.transform = "translateX(88px)"; // move right
+        } else {
+          toggleText.textContent = "Login";
+          toggleText.classList.replace("text-white", "text-indigo-600");
+          track.classList.replace("bg-indigo-500", "bg-gray-300");
+          thumb.style.transform = "translateX(0)"; // move left
+        }
+      }
+
+      // Initial state
+      updateToggle();
+
+      // Toggle state change
+      toggle.addEventListener("change", updateToggle);
+    </script>
+  </body>
+</html>
+

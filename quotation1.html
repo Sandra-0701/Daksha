@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GimBooks Quote</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Open Sans', sans-serif;
+        }
+        .logo-text {
+            font-family: 'Arial Black', sans-serif;
+            letter-spacing: -1px;
+        }
+        @media print {
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4 md:p-8">
+    <div class="max-w-4xl mx-auto bg-white shadow-lg">
+        <!-- Header -->
+        <header class="p-6 border-b-2 border-gray-200">
+            <div class="flex justify-between items-start">
+                <div>
+                    <h1 class="text-4xl font-bold text-gray-800 logo-text">GimBooks</h1>
+                </div>
+                <div class="bg-gray-800 text-white px-6 py-2 rounded">
+                    <div class="text-xl font-bold">QUOTE</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quote Details -->
+        <div class="p-6 border-b">
+            <div class="grid grid-cols-3 gap-4">
+                <div>
+                    <p class="text-sm text-gray-600">Quote #</p>
+                    <p class="font-semibold">QB-2014-001</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-600">Date</p>
+                    <p class="font-semibold">2014-01-05</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-600">Valid Until</p>
+                    <p class="font-semibold">2014-05-31</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer and Company Info -->
+        <div class="p-6 grid grid-cols-2 gap-6">
+            <!-- Customer Info -->
+            <div>
+                <h2 class="text-lg font-semibold mb-3">Bill To:</h2>
+                <div class="space-y-1">
+                    <p class="font-medium">John Doe</p>
+                    <p class="text-sm">123 Business Street</p>
+                    <p class="text-sm">New York, NY 10001</p>
+                    <p class="text-sm">Phone: (555) 123-4567</p>
+                    <p class="text-sm">Email: john.doe@example.com</p>
+                </div>
+            </div>
+
+            <!-- Company Info -->
+            <div>
+                <h2 class="text-lg font-semibold mb-3">From:</h2>
+                <div class="space-y-1">
+                    <p class="font-medium">GimBooks Inc.</p>
+                    <p class="text-sm">456 Tech Avenue</p>
+                    <p class="text-sm">San Francisco, CA 94105</p>
+                    <p class="text-sm">Phone: (555) 987-6543</p>
+                    <p class="text-sm">Email: info@gimbooks.com</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Items Table -->
+        <div class="p-6">
+            <table class="w-full">
+                <thead>
+                    <tr class="border-b-2 border-gray-800">
+                        <th class="text-left py-3 px-2">Description</th>
+                        <th class="text-center py-3 px-2">Qty</th>
+                        <th class="text-right py-3 px-2">Rate</th>
+                        <th class="text-right py-3 px-2">Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="border-b">
+                        <td class="py-3 px-2">Initial consultation</td>
+                        <td class="text-center py-3 px-2">1</td>
+                        <td class="text-right py-3 px-2">$230.00</td>
+                        <td class="text-right py-3 px-2">$230.00</td>
+                    </tr>
+                    <tr class="border-b">
+                        <td class="py-3 px-2">Labor: 5 hours at $75/hr</td>
+                        <td class="text-center py-3 px-2">5</td>
+                        <td class="text-right py-3 px-2">$75.00</td>
+                        <td class="text-right py-3 px-2">$375.00</td>
+                    </tr>
+                    <tr class="border-b">
+                        <td class="py-3 px-2">Software setup and configuration</td>
+                        <td class="text-center py-3 px-2">1</td>
+                        <td class="text-right py-3 px-2">$345.00</td>
+                        <td class="text-right py-3 px-2">$345.00</td>
+                    </tr>
+                    <tr class="border-b">
+                        <td class="py-3 px-2">New client discount</td>
+                        <td class="text-center py-3 px-2">1</td>
+                        <td class="text-right py-3 px-2">-$50.00</td>
+                        <td class="text-right py-3 px-2">($50.00)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Totals Section -->
+        <div class="p-6">
+            <div class="flex justify-end">
+                <div class="w-1/2">
+                    <div class="space-y-2">
+                        <div class="flex justify-between py-2 border-b">
+                            <span>Subtotal:</span>
+                            <span class="font-semibold">$900.00</span>
+                        </div>
+                        <div class="flex justify-between py-2 border-b">
+                            <span>Tax (2.4%):</span>
+                            <span class="font-semibold">$21.56</span>
+                        </div>
+                        <div class="flex justify-between py-2 text-lg font-bold">
+                            <span>Total:</span>
+                            <span>$921.56</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Terms and Conditions -->
+        <div class="p-6 bg-gray-50">
+            <h3 class="text-lg font-semibold mb-3">Terms and Conditions</h3>
+            <ol class="list-decimal list-inside space-y-2 text-sm">
+                <li>Payment is due within 30 days of invoice date.</li>
+                <li>A late fee of 1.5% per month will be charged on overdue balances.</li>
+                <li>This quote is valid for the services described above and does not include additional work not specified.</li>
+                <li>All work is performed on a "best effort" basis.</li>
+                <li>Client is responsible for providing all necessary access and information required to complete the work.</li>
+            </ol>
+        </div>
+
+        <!-- Signature Section -->
+        <div class="p-6 border-t">
+            <div class="grid grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">Customer Signature</h3>
+                    <div class="border-b-2 border-gray-300 h-12 mb-2"></div>
+                    <p class="text-sm text-gray-600">Signature</p>
+                    <div class="border-b-2 border-gray-300 h-12 mb-2 mt-4"></div>
+                    <p class="text-sm text-gray-600">Print Name</p>
+                    <div class="border-b-2 border-gray-300 h-12 mb-2 mt-4"></div>
+                    <p class="text-sm text-gray-600">Date</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">Company Representative</h3>
+                    <div class="border-b-2 border-gray-300 h-12 mb-2"></div>
+                    <p class="text-sm text-gray-600">Signature</p>
+                    <div class="border-b-2 border-gray-300 h-12 mb-2 mt-4"></div>
+                    <p class="text-sm text-gray-600">Print Name</p>
+                    <div class="border-b-2 border-gray-300 h-12 mb-2 mt-4"></div>
+                    <p class="text-sm text-gray-600">Date</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="p-4 text-center text-sm text-gray-600 border-t">
+            <p>Thank you for your business! For questions, please contact us at (555) 987-6543 or info@gimbooks.com</p>
+        </footer>
+    </div>
+
+    <!-- Print Button -->
+    <div class="max-w-4xl mx-auto mt-6 text-center no-print">
+        <button onclick="window.print()" class="bg-gray-800 hover:bg-gray-700 text-white font-bold py-2 px-6 rounded">
+            Print Quote
+        </button>
+    </div>
+</body>
+</html>

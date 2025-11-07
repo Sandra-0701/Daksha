@@ -1,0 +1,212 @@
+<!--style for progress bar-->
+<style>
+  .progress-bar {
+    transition: width 5s linear;
+  }
+  #toggle {
+    display: none;
+  }
+  
+  /* Custom styles for mobile sidebar */
+  .sidebar-mobile {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .sidebar-mobile.active {
+    transform: translateX(0);
+  }
+  
+  /* Ensure sidebar is visible on desktop */
+  @media (min-width: 768px) {
+    .sidebar-mobile {
+      transform: none !important;
+    }
+  }
+</style>
+
+<!-- Mobile Menu Button & Overlay -->
+<button id="mobileMenuButton" class="md:hidden fixed top-4 left-4 z-50 p-2 bg-white rounded-lg shadow-md">
+    <span class="material-symbols-outlined text-gray-600">menu</span>
+</button>
+<div id="sidebarOverlay" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden"></div>
+
+<!-- Sales Sidebar -->
+<aside id="sidebar" class="fixed md:relative w-64 h-full md:h-auto bg-white border-r border-gray-200 p-4 flex flex-col z-50 sidebar-mobile">
+    
+    <button id="closeSidebarButton" class="md:hidden self-end mb-4 p-1 rounded hover:bg-gray-100">
+        <span class="material-symbols-outlined text-gray-600">close</span>
+    </button>
+        
+    <div class="mb-8">
+        <img
+            src="https://sssteelsandsheetmart.com/assets/images/SSLogo-retina.png"
+            alt="Steels and Sheetmart Logo"
+            class="w-full"
+            keywords="company logo, brand, steels and sheetmart"
+        />
+    </div>
+
+    <!-- Dashboard -->
+    <a href="{{ route('sales.dashboard') }}" class="no-underline">
+        <div class="flex items-center bg-blue-500 text-white rounded-lg p-3 mb-8">
+            <span class="material-symbols-outlined mr-3">dashboard</span>
+            <span class="font-medium">Dashboard</span>
+        </div>
+    </a>
+
+    <!-- Management Section -->
+    <div class="mb-4">
+        <p class="text-gray-500 font-medium mb-3">Sales Management</p>
+    </div>
+    <div class="flex items-center text-gray-600 mb-3 hover:text-blue-500 transition-colors cursor-pointer">
+        <span class="material-symbols-outlined mr-3">summarize</span>
+        <span>
+            <a href="{{ route('sales') }}" class="no-underline text-gray-600 hover:text-blue-500">Sales</a>
+        </span>
+    </div>
+
+    <!-- Divider -->
+    <div class="border-t border-gray-200 my-4"></div>
+
+    <!-- Settings Section -->
+    <div>
+        <div class="flex items-center justify-between mb-3">
+            <p class="text-gray-500 font-medium">Settings</p>
+        </div>
+
+        <!-- Clear Cache -->
+        <div id="cleanButton" class="flex items-center text-gray-600 mb-3 hover:text-blue-500 transition-colors cursor-pointer">
+            <span class="material-symbols-outlined mr-3">delete_sweep</span>
+            <span><a class="text-gray-600 hover:text-blue-500">Clear Cache & Junk Files</a></span>
+        </div>
+        
+        <div class="flex items-center text-gray-600 mb-3 hover:text-blue-500 transition-colors cursor-pointer">
+            <div class="flex items-center rounded-full shadow-md">
+                <!-- Hidden checkbox -->
+                <input type="checkbox" id="toggle" />
+
+                <!-- Toggle Button -->
+                <label for="toggle" class="relative cursor-pointer w-20 h-7">
+                    <!-- Track -->
+                    <div id="track" class="w-full h-full bg-gray-300 rounded-full shadow-inner transition-all duration-300 overflow-hidden flex items-center justify-center">
+                        <!-- Dynamic Text -->
+                        <span id="toggle-text" class="text-xs font-medium text-blue-500 transition-all duration-300">Login</span>
+                    </div>
+                    <!-- Thumb -->
+                    <div id="thumb" class="absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full shadow-md transition-all duration-300"></div>
+                </label>
+            </div>
+        </div>
+
+        <!-- Logout -->
+        <div class="flex items-center text-gray-600 mb-3 hover:text-blue-500 transition-colors cursor-pointer">
+            <span class="material-symbols-outlined mr-3">logout</span>
+            <form action="{{ url('/logout') }}" method="POST" class="space-y-6 relative">
+                @csrf
+                <span><button type="submit" class="text-gray-600 hover:text-blue-500">Logout</button></span>
+            </form>
+        </div>
+    </div>
+</aside>
+
+<!-- Cleaning Modal -->
+<div id="cleaningOverlay" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-xl p-8 max-w-sm w-full mx-4 text-center transform scale-0 transition-transform" id="cleaningModal">
+        <lottie-player
+            src="{{ asset('public/animation/junk.json') }}"
+            background="transparent"
+            speed="2"
+            style="width: 150px; height: 150px; margin: 0 auto"
+            loop
+            autoplay>
+        </lottie-player>
+
+        <h3 class="text-xl font-bold mt-4 mb-2" id="statusText">Cleaning...</h3>
+
+        <div class="w-full bg-gray-200 rounded-full h-2 mt-4 overflow-hidden">
+            <div class="bg-blue-600 h-full rounded-full progress-bar" id="progressBar" style="width: 0%"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Cleaning Script -->
+<script>
+    const mobileMenuButton = document.getElementById("mobileMenuButton");
+    const closeSidebarButton = document.getElementById("closeSidebarButton");
+    const sidebar = document.getElementById("sidebar");
+    const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+    function openSidebar() {
+        sidebar.classList.add("active");
+        sidebarOverlay.classList.remove("hidden");
+    }
+
+    function closeSidebar() {
+        sidebar.classList.remove("active");
+        sidebarOverlay.classList.add("hidden");
+    }
+
+    mobileMenuButton.addEventListener("click", openSidebar);
+    closeSidebarButton.addEventListener("click", closeSidebar);
+    sidebarOverlay.addEventListener("click", closeSidebar);
+    
+    const cleanButton = document.getElementById("cleanButton");
+    const cleaningOverlay = document.getElementById("cleaningOverlay");
+    const cleaningModal = document.getElementById("cleaningModal");
+    const statusText = document.getElementById("statusText");
+    const progressBar = document.getElementById("progressBar");
+
+    cleanButton.addEventListener("click", function () {
+        cleanButton.disabled = true;
+        cleanButton.classList.add("opacity-50");
+
+        cleaningOverlay.classList.remove("hidden");
+        cleaningOverlay.classList.add("flex");
+
+        setTimeout(() => {
+            cleaningModal.classList.remove("scale-0");
+            cleaningModal.classList.add("scale-100");
+            progressBar.style.width = "100%";
+        }, 100);
+
+        setTimeout(() => {
+            statusText.textContent = "Cache and Junk Files Cleared!";
+            fetch("{{ url('/clear-route-cache') }}");
+        }, 4000);
+
+        setTimeout(() => {
+            cleaningModal.classList.remove("scale-100");
+            cleaningModal.classList.add("scale-0");
+            setTimeout(() => {
+                cleaningOverlay.classList.add("hidden");
+                window.location.reload();
+            }, 300);
+        }, 5000);
+    });
+    
+    const toggle = document.getElementById("toggle");
+    const toggleText = document.getElementById("toggle-text");
+    const track = document.getElementById("track");
+    const thumb = document.getElementById("thumb");
+
+    function updateToggle() {
+        if (toggle.checked) {
+            toggleText.textContent = "Logout";
+            toggleText.classList.replace("text-blue-500", "text-white");
+            track.classList.replace("bg-gray-300", "bg-blue-500");
+            thumb.style.transform = "translateX(52px)"; // move right
+        } else {
+            toggleText.textContent = "Login";
+            toggleText.classList.replace("text-white", "text-blue-500");
+            track.classList.replace("bg-blue-500", "bg-gray-300");
+            thumb.style.transform = "translateX(0)"; // move left
+        }
+    }
+
+    // Initial state
+    updateToggle();
+
+    // Toggle state change
+    toggle.addEventListener("change", updateToggle);
+</script>
